@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AssetFix 机械设计实验室</title>
+<style>
+:root{--bg:#101f30;--panel:#14283b;--field:#102235;--line:#354e62;--ink:#eff6fa;--muted:#bed0dd;--mint:#8df0d5;--gold:#f8c77e;--coral:#ff997f;--mono:"IBM Plex Mono",Menlo,monospace;--display:"Avenir Next","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--gap:clamp(13px,1.35vw,26px);--small:clamp(13px,1.17vw,22px);--normal:clamp(15px,1.43vw,28px)}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;background:var(--bg);color:var(--ink);font:500 var(--normal)/1.35 var(--display)}h1,h2,h3,p,figure{margin:0}button,input,select{font:inherit}button,select,input[type=range]{cursor:pointer}button{color:var(--ink);border:1px solid var(--line);background:#172e43;border-radius:7px;padding:.5em .78em}button:hover{border-color:var(--mint);color:var(--mint)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.48;cursor:not-allowed}input,select{color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px}input[type=range]{accent-color:var(--mint);width:100%}.primary{color:#102b2b;background:var(--mint);border-color:var(--mint);font-weight:750}.primary:hover{color:#102b2b;background:#c4ffeb}.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}.mint,.pass{color:var(--mint)}.gold{color:var(--gold)}.coral,.fail{color:var(--coral)}.muted{color:var(--muted)}.small{font-size:var(--small)}.row{display:flex;align-items:center;gap:.7em}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.ellip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip{color:var(--muted);font-size:var(--small);font-weight:620;border:1px solid var(--line);border-radius:4px;padding:.28em .55em;white-space:nowrap}.chip.mint{color:var(--mint);border-color:#43766f}.chip.warn{color:var(--gold);border-color:#856747}.chip.danger{color:var(--coral);border-color:#93584f}.icon{width:1.15em;height:1.15em;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.app{min-height:100svh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(10px,1.5vh,18px);padding:clamp(14px,2.55vh,31px) clamp(18px,3.12vw,65px) clamp(12px,2vh,24px);max-width:2200px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:.48em;font-weight:780;font-size:clamp(28px,2.3vw,46px);letter-spacing:-.05em;white-space:nowrap}.brand svg{width:.78em;height:.78em;color:var(--mint);margin-right:.08em}.brand small{font-size:.42em;letter-spacing:.02em;color:var(--muted);border-left:1px solid var(--line);padding-left:.65em;margin-left:.15em}.top .row{font-size:var(--small)}.top .evidence{font-weight:720;letter-spacing:.045em;color:var(--gold)}.top .evidence:before{display:inline-block;content:"";width:.48em;height:.48em;border-radius:50%;background:var(--gold);margin-right:.5em;vertical-align:.15em}.icon-btn{padding:.46em}.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:7px;overflow:hidden}.nav button{border:0;border-radius:0;text-align:left;display:flex;gap:.57em;align-items:center;white-space:nowrap;background:#132539;color:var(--muted);box-shadow:inset 0 -3px transparent;padding:.54em .82em;font-size:var(--small)}.nav button:hover{color:var(--ink);background:#203a4d}.nav button[aria-current=step]{color:var(--mint);background:#1b3747;box-shadow:inset 0 -3px var(--mint);font-weight:740}.nav .num{opacity:.83;font-size:.9em}
+main{min-height:0}.screen{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(12px,2.2vh,24px)}.heading{display:flex;align-items:end;justify-content:space-between;gap:var(--gap);min-height:clamp(84px,12vh,144px);padding-bottom:.1em}.heading h1{font-size:clamp(32px,3.43vw,69px);line-height:1.09;font-weight:770;letter-spacing:-.035em;text-wrap:balance}.heading p{margin-top:.4em;color:var(--muted);font-size:var(--normal)}.heading .chip{margin-bottom:.28em}.split,.compare,.endgrid{display:grid;min-height:0;gap:var(--gap);grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}.panel{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:0;min-height:0;overflow:hidden}.pad{padding:clamp(14px,1.65vw,32px)}.stack{display:flex;flex-direction:column;gap:clamp(10px,1.45vh,18px);justify-content:space-between}.panel h2{font-size:clamp(20px,1.76vw,36px);letter-spacing:-.025em}.stage{position:relative;isolation:isolate;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 37%,#203e54,#122538 69%,#111f32);min-height:0}.vtop,.vbottom{position:relative;z-index:1;padding:clamp(10px,1.25vw,23px);pointer-events:none}.vtop h2{margin:0}.vbottom button{pointer-events:auto}.vbottom{border-top:1px solid #355268;background:#112437d9}.viz{position:relative;min-height:0;display:block}.viz canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.viz canvas:active{cursor:grabbing}.vtop .small,.vbottom .small{font-weight:620}.badge-dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:currentColor;margin-right:.4em;vertical-align:.12em}.movement{font-size:clamp(26px,2.3vw,45px);line-height:1}.toolbar button{font-size:var(--small)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.form-grid label{min-width:0;display:grid;gap:.3em}.form-grid .wide{grid-column:1/-1}.form-grid label>span{font-size:var(--small);color:var(--muted)}.form-grid input,.form-grid select{width:100%;min-width:0;padding:.46em .6em;line-height:1.22}.form-grid input[type=file]{font-size:var(--small);max-width:100%;height:auto}.form-grid input[type=file]::file-selector-button{background:#294a60;color:var(--ink);border:0;border-radius:3px;margin-right:.6em;padding:.25em .5em;cursor:pointer}.filebox{border:1px dashed #638698;padding:.6em .72em;border-radius:7px;background:#172e43;display:grid;gap:.34em}.filebox .icon{color:var(--mint);flex:none}.freeze{border-top:1px solid var(--line);padding-top:.55em}.freeze p{font-size:var(--small)}
+.minegrid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.miner-list{display:grid;grid-template-rows:repeat(3,1fr);gap:clamp(6px,1.05vh,12px);min-height:0}.miner{min-height:0;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7em;padding:.58em .67em;isolation:isolate;position:relative}.miner[aria-pressed=true]{border-color:var(--mint);background:#1d3a49}.miner b{display:block;font-size:clamp(19px,1.7vw,34px);letter-spacing:-.03em}.miner .key{display:grid;place-items:center;width:2.55em;height:2.55em;color:var(--mint);background:#102436;border:1px solid #476c7d;border-radius:6px;font-size:var(--small)}.miner .desc{display:block;margin-top:.13em;color:var(--muted);font-size:var(--small)}.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}.dims span{display:block;white-space:nowrap;color:var(--muted);font-size:var(--small)}.dims strong{display:block;font-size:clamp(17px,1.55vw,31px);margin-top:.08em}.mine-stage .vbottom{padding-block:.55em}.mine-stage .vtop{padding-bottom:.34em}
+.compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}.compare-screen{grid-template-rows:auto minmax(0,1fr) auto}.compare-screen .stage{min-height:292px}.compare-screen .vbottom{display:grid;grid-template-columns:repeat(2,1fr) auto;gap:.55em;align-items:center;padding-block:.58em}.compare-screen .vbottom strong{display:block;font-size:clamp(19px,1.77vw,35px);white-space:nowrap}.compare-screen .vbottom .small{white-space:nowrap}.compare-track{display:flex;gap:.8em;align-items:center;white-space:nowrap;padding:.41em .65em;min-width:0;background:#172d41;border:1px solid var(--line);border-radius:7px;font-size:var(--small)}.compare-track label{min-width:0;display:flex;align-items:center;gap:.6em}.compare-track input{width:clamp(60px,9vw,180px)}.compare-track select{padding:.26em .38em;max-width:24vw}.compare-track button{padding:.36em .54em}.compare-track .legend{margin-left:auto}
+.validategrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}.validator{display:grid;grid-template-rows:auto auto auto auto auto;align-content:center;gap:clamp(9px,1.3vh,17px)}.gate{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.6em;align-items:center;border-top:1px solid var(--line);padding:.35em 0;font-size:var(--small)}.gate .mono{white-space:nowrap}.nodepanel{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:clamp(6px,1.1vh,14px)}.node-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.45vw,9px);align-items:stretch}.node{min-width:0;display:grid;gap:.18em;text-align:center;padding:.37em .16em;font-size:var(--small);background:#102235;border-color:#355468}.node .pair-icons{display:grid;grid-template-columns:1fr 1fr;gap:.15em;align-items:center}.outcome{display:grid;place-items:center;border-radius:4px;background:#25384b;color:#bad0df;font-weight:750;min-height:1.45em}.outcome.pass{background:#204c49;color:#a4f7df}.outcome.fail{background:#533a3d;color:#ffac98}.node.on{border-color:var(--mint)}.node-status{border-block:1px solid var(--line);padding:.35em 0}.summary3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48em}.summary3>div{background:#102537;border:1px solid #324e5e;border-radius:5px;padding:.4em .62em;min-width:0}.summary3 b{display:block;font-size:clamp(22px,2.31vw,48px);line-height:1.12}.summary3 span{white-space:nowrap}.cycle-row{display:grid;grid-template-columns:auto 1fr;gap:.65em;align-items:center;font-size:var(--small);min-height:1.9em}.cycle-track{height:.34em;border-radius:4px;background:#344e61;overflow:hidden}.cycle-track i{display:block;width:0%;height:100%;background:var(--mint);border-radius:4px}.audit{font-size:var(--small);color:var(--gold)}
+.endgrid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}.ranklist{display:grid;gap:.37em}.rank{display:grid;grid-template-columns:1.2fr .9fr 1.03fr;align-items:center;gap:.55em;border-top:1px solid var(--line);padding:.42em 0;font-size:var(--small)}.rank b{font-size:var(--normal);font-weight:740}.rank.active{color:var(--mint)}.formula{font-size:var(--small);padding:.55em .65em;border:1px solid #426277;background:#10293b;border-radius:6px}.score-big{font-family:var(--mono);font-size:clamp(39px,4.55vw,92px);line-height:1;letter-spacing:-.085em}.pipeline{display:grid;gap:.45em}.pipe{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.6em;border-bottom:1px solid #3a586c;padding:0 0 .47em;font-size:var(--small)}.pipe i{font-style:normal;line-height:1;color:var(--mint);font-size:1.1em}.pipe b{font-size:var(--normal);display:block}.pipeline [data-open=true]{color:var(--mint)}.feedback{background:radial-gradient(ellipse at 90% 10%,#1b4250,#14283b 59%)}
+.footer{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.25vw,24px);border-top:1px solid var(--line);padding-top:clamp(8px,1.2vh,15px);color:var(--muted);font-size:var(--small)}.footer .sub{font-size:clamp(14px,1.35vw,27px);color:var(--ink);font-weight:640;text-align:center;text-wrap:balance}.foot-nav{display:flex;gap:.32em}.footer .clock{text-align:right;min-width:8ch}.progress{grid-column:1/-1;height:3px;overflow:hidden;background:#2a4459}.progress i{display:block;width:0;height:100%;background:var(--mint)}.toast{position:fixed;z-index:5;left:50%;bottom:4.7vh;transform:translateX(-50%);max-width:88vw;border:1px solid #7597a8;background:#1e3649;color:var(--ink);padding:.48em .75em;border-radius:6px;box-shadow:0 7px 24px #0b1829;font-size:var(--small)}
+@media(min-width:901px) and (min-height:620px){.app{height:100svh}}
+@media(max-width:900px){.app{min-height:100svh}.split,.endgrid{grid-template-columns:1fr}.stage{min-height:340px}.compare-screen .stage{min-height:300px}.compare-track{flex-wrap:wrap}.compare-track .legend{margin-left:0}.nav button{padding:.45em .3em;justify-content:center}.heading{min-height:75px}.heading h1{text-wrap:pretty}.heading>.chip{display:none}.miner-list{min-height:250px}.panel h2{font-size:22px}.viz canvas{touch-action:pan-y}.footer{grid-template-columns:auto 1fr}.footer .clock{display:none}.footer .sub{text-align:left}}
+@media(max-width:530px){.app{padding-inline:12px}.brand small,.top .evidence .wide-label,.nav .num,.compare .wide-label{display:none}.top .row{gap:.35em}.top .evidence{letter-spacing:0}.compare{gap:7px}.compare-screen .stage{min-height:240px}.compare-screen .vbottom{grid-template-columns:repeat(2,1fr);gap:.20em}.compare-screen .vbottom>.chip{display:none}.compare-screen .vbottom .small{white-space:normal}.compare-screen .vbottom strong{font-size:14px}.compare-track select{max-width:30vw}.nodepanel{padding:10px}.rank{gap:.23em}.compare h2{font-size:17px}}
+@media(max-height:750px) and (min-width:901px){.heading{min-height:74px}.heading h1{font-size:clamp(33px,3.1vw,55px)}.panel h2{font-size:clamp(18px,1.55vw,29px)}.stack{gap:7px}.pad{padding:clamp(13px,1.3vw,22px)}.vtop,.vbottom{padding:10px}.compare-screen .stage{min-height:240px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.split>.pad{padding:clamp(13px,1.25vw,24px)}.split>.stack{gap:clamp(8px,1vh,12px)}
+#taskForm .filebox{gap:.25em;padding:.48em .64em}#taskForm .filebox input{font-size:var(--small);width:100%}#taskForm .form-grid{gap:.36em .54em}#taskForm .form-grid label{gap:.16em}#taskForm .form-grid input,#taskForm .form-grid select{padding:.33em .5em}#taskForm>button{padding:.36em .65em}
+@media(max-height:780px) and (min-width:901px){#taskForm{overflow:auto}#taskForm .filebox{padding:.32em .5em}#taskForm .freeze{padding-top:.28em}}
+ 
+:root{--bg:#091926;--panel:#112638;--line:#2b475a;--mint:#86f2d3;--muted:#b2c7d6;--display:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif}
+.app{height:auto;grid-template-rows:auto auto 1fr auto;max-width:1880px}
+.app,main,.screen,.split,.endgrid,.compare,.footer,.nodepanel,.stack,.heading,.nav{min-width:0}
+.screen{grid-template-rows:auto 1fr;height:auto}
+.compare-screen{grid-template-rows:auto 1fr auto}
+.heading{min-height:0;padding-top:.32em}.stage{min-height:clamp(380px,56vh,780px)}.compare .stage{min-height:clamp(335px,49vh,735px)}
+.heading h1{font-weight:700}.stage{background:radial-gradient(ellipse at 50% 47%,#213f54,#102336 72%)}
+.criteria>div{display:flex;gap:1.2em;border-top:1px solid var(--line);padding:.66em 0;font-size:.88em}.criteria b{color:var(--mint);white-space:nowrap}
+.controls{margin-top:.45em;gap:.45em;flex-wrap:wrap}.controls button{flex:1 1 auto;white-space:nowrap}
+#site{padding:.5em 0;color:var(--mint)}.nodepanel{grid-template-rows:auto auto auto 1fr auto}.node[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
+#warning{min-height:2.7em}.sub{line-height:1.5}.endgrid .stack{gap:.8em}.nav button{justify-content:center}
+#outcome{text-align:right}.feedback .formula{line-height:1.6}.brand{font-weight:700}
+@media(min-width:901px){.app{grid-template-rows:auto auto auto auto;align-content:start}.heading{padding-top:.15em}.stack{gap:.55em}.stage{min-height:clamp(375px,56vh,765px)}.heading p{font-size:.9em}.nodepanel{align-content:center}.compare-track{flex-wrap:wrap}.feedback{gap:.55em}.panel h2{font-size:1.2em}}
+@media(max-width:900px){.app{padding:15px;display:block}.top{flex-wrap:wrap}.nav{margin:15px 0}.screen{display:block}.heading{margin:15px 0;min-height:0}.stage,.compare .stage{min-height:310px}.compare-track{margin:10px 0}.footer{margin-top:14px}.split,.endgrid,.compare{grid-template-columns:minmax(0,1fr)}.compare .stage{min-height:276px}.compare-screen .vbottom{grid-template-columns:1fr 1fr auto}.compare-screen .vbottom>.chip{display:block;font-size:11px;padding:.3em}.compare-screen .vbottom .small{font-size:11px}.nav button{font-size:12px;padding:11px 1px}.num{display:none}.heading h1{font-size:clamp(23px,5.8vw,36px)}.top .row{gap:.4em}.top .evidence{font-size:12px}.brand{font-size:24px}.miner{padding:10px;gap:.46em}.miner b{font-size:17px}.chip{font-size:12px}.miner-list{min-height:215px}.nodepanel h2{font-size:18px}.gate{gap:4px;font-size:12px}.node-status>.row{flex-wrap:wrap}.node{font-size:12px}.legend{margin:0}.summary3>div{padding:6px}.summary3 span{font-size:12px}.compare-screen .vbottom strong{font-size:15px}.compare .stage .vtop{padding-bottom:0}.toast{width:max-content;font-size:14px}.nodepanel,.validator{padding:11px}.compare-track input{width:100px}.split,.endgrid{gap:13px}.compare-track{gap:7px}.miner-list{grid-template-rows:repeat(3,auto)}.stack{gap:14px}.footer .sub{font-size:13px}}
+@media(max-width:400px){.app{padding:11px}.top{gap:4px}.brand{font-size:21px}.brand svg{display:none}.top .row{font-size:12px}.comparison{font-size:10px}.gate{font-size:11px}.compare-track input{width:69px}.nav button{font-size:11px}.compare-screen .vbottom>.chip{white-space:normal;max-width:82px}.miner .desc{font-size:12px}.miner .key{font-size:11px}.compare .stage{min-height:244px}.compare-screen .vbottom strong{font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"></path></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"></path></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"></path></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6"></path></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"></path></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></symbol>
+</defs></svg>
+<div class="app" id="app">
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2 36 11v18L20 38 4 29V11zM4 11l16 9 16-9M20 20v18M11 24l9 5 9-5M12 7l16 9" stroke="currentColor" stroke-width="2.2"></path></svg>AssetFix <small>V0.4 · BITTENSOR</small></div>
+ <div class="row"><span class="evidence">实测 0 件<span class="wide-label"> · 机制模拟</span></span><button class="primary row" id="auto" title="播放 48 秒交互导览"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>一键自动演示</span></button><button class="icon-btn" id="full" aria-label="全屏投屏" title="全屏投屏 (F)"><svg class="icon" aria-hidden="true"><use href="#i-full"></use></svg></button></div>
+</header>
+<nav class="nav" aria-label="演示步骤">
+ <button data-step="0" aria-current="step"><span class="num">01</span>设计任务</button><button data-step="1"><span class="num">02</span>策略竞争</button><button data-step="2"><span class="num">03</span>3D 对比</button><button data-step="3"><span class="num">04</span>独立验证</button><button data-step="4"><span class="num">05</span>计分迭代</button>
+</nav>
+<main id="story" class="video-root">
+<section id="step0" class="screen" data-screen-label="01 设计任务">
+ <div class="heading"><div><h1>螺钉拧紧，转片还能转吗？</h1><p>动态雕塑的创作者需要一个能直接装配、按预期摆动的转轴。</p></div><span class="chip mint">INTELLIGENCE MEETS PHYSICS</span></div>
+ <div class="split">
+  <div class="panel stage"><div class="vtop row between"><div><div class="small muted mono">AF–004   /   KINETIC SCULPTURE</div><h2>原始转轴 A</h2></div><span class="chip">合成 3D 示意</span></div><div class="viz"><canvas id="hero" role="img" aria-label="带肩螺钉、转片、底座及螺母的三维装配示意"></canvas></div><div class="vbottom row between"><span class="small">青色转片 · 银色轴肩 · 黄铜螺母</span><span class="small muted">可拖动视角</span></div></div>
+  <form id="taskForm" class="panel pad stack"><div class="row between wrap"><h2>冻结验收条件</h2><span class="chip mint">示例任务</span></div>
+   <p class="small muted">把设计策略交给同一套测试。若只放大孔径，转片可能从卡住变成晃动。</p>
+   <div class="criteria"><div><b>功能</b>摆角 120° · 20 次 · 50 g</div><div><b>结构</b>外形、轴心和配件保持不变</div><div><b>精度</b>免返工装配 · 间隙 0.03–0.45 mm</div><div><b>资源</b>FDM / PETG · 锁定耗材与机时上限</div></div>
+   <p class="small muted">只计算示例尺寸。未运行 AI、带载仿真或实物测试。正式比赛须预先冻结强基线与全部阈值。</p>
+   <button class="primary" type="submit">查看三种策略　→</button>
+  </form>
+ </div>
+</section>
+<section id="step1" class="screen" data-screen-label="02 策略竞争" hidden>
+ <div class="heading"><div><h1>同一份任务，三种设计策略</h1><p id="lockedText">锁定基线 A · 目标摆角 120° · 连续 20 次 · 示例负载 50 g</p></div><span class="chip warn">Miner · 预设规则演示</span></div>
+ <div class="split minegrid">
+  <div class="miner-list" aria-label="选择 Miner 方案">
+   <button class="miner" data-miner="1" aria-pressed="false"><span class="key mono">M01</span><span><b>只改螺母槽</b><span class="desc">螺母能装入，轮毂维持原厚度</span></span><span class="chip danger">仍夹紧</span></button>
+   <button class="miner" data-miner="2" aria-pressed="true"><span class="key mono">M02</span><span><b>协同调公差</b><span class="desc">加宽螺母槽，减薄轮毂</span></span><span class="chip mint">预检通过</span></button>
+   <button class="miner" data-miner="3" aria-pressed="false"><span class="key mono">M03</span><span><b>整体放宽</b><span class="desc">继续增大间隙，也放宽转孔</span></span><span class="chip danger">松旷风险</span></button>
+  </div>
+  <div class="panel stage mine-stage"><div class="vtop row between"><div><div class="mono small muted" id="minerCode">B-02</div><h2 id="minerName">协同调公差</h2></div><button id="goCompare" type="button" style="pointer-events:auto" class="small">看 3D 对照 →</button></div><div class="viz"><canvas id="candidate" role="img" aria-label="所选 Miner 的合成三维方案"></canvas></div><div class="vbottom dims"><div><span>螺母槽对边</span><strong class="mono" id="dimNut">10.28</strong></div><div><span>转孔直径</span><strong class="mono" id="dimHole">8.27</strong></div><div><span>轮毂厚度</span><strong class="mono" id="dimHub">5.73</strong></div></div></div>
+ </div>
+</section>
+<section id="step2" class="screen compare-screen" data-screen-label="03 3D 对比" hidden>
+ <div class="heading"><div><h1>留出间隙，转片才能动</h1><p>拖动偏差滑杆，观察转片是否会夹紧，或因配合过松而晃动。</p></div><span class="chip">间隙放大 · 运动为示意</span></div>
+ <div class="compare">
+  <div class="panel stage"><div class="vtop row between"><h2><span class="mono coral">A</span> 原始设计</h2><span id="angleA" class="movement mono coral">0°</span></div><div class="viz"><canvas id="before" role="img" aria-label="原始转轴 A三维结构与夹紧风险"></canvas></div><div class="vbottom"><div><span class="small muted">最小轴向余量</span><strong class="mono" id="aAxial">−0.08 mm</strong></div><div><span class="small muted">最小螺母槽余量</span><strong class="mono" id="aNut">−0.10 mm</strong></div><span class="chip danger" id="statusA">可能夹紧</span></div></div>
+  <div class="panel stage"><div class="vtop row between"><h2><span class="mono mint" id="compareID">B-02</span> <span id="compareName">协同调公差</span></h2><span id="angleB" class="movement mono mint">0°</span></div><div class="viz"><canvas id="after" role="img" aria-label="优化方案三维结构和动作示意"></canvas></div><div class="vbottom"><div><span class="small muted">最小轴向余量</span><strong class="mono" id="bAxial">+0.13 mm</strong></div><div><span class="small muted">最小螺母槽余量</span><strong class="mono" id="bNut">+0.14 mm</strong></div><span class="chip mint" id="statusB">满足示例预检</span></div></div>
+ </div>
+ <div class="compare-track"><label>方案 <select id="compareSelect" aria-label="选择对照方案"><option value="1">M01</option><option value="2" selected>M02</option><option value="3">M03</option></select></label><label for="errorRange">假设偏差 <input type="range" id="errorRange" min="0" max="0.32" value="0.14" step="0.01"><output class="mono" id="errLabel">±0.14 mm</output></label><button id="explode" aria-pressed="false">分解结构</button><button id="motion" aria-pressed="true">暂停动作</button><span class="legend muted"><button id="reset">恢复 ±0.14</button></span></div>
+</section>
+<section id="step3" class="screen" data-screen-label="04 独立验证" hidden>
+ <div class="heading"><div><h1>先筛选，再委托独立节点盲测</h1><p>每对同机、同批材料、同参数，随机顺序各首制一次。有效记录成败同价。</p></div><span class="chip warn">模拟回放 · 未打印</span></div>
+ <div class="split validategrid">
+  <div class="panel pad validator"><div class="row between"><h2>Validator 数字预检</h2><span class="chip" id="gateRevision">B-02</span></div><div class="row between small"><span>合成公差检查</span><span class="mono muted" id="gateError">±0.14 mm</span></div><div id="gates"></div><div class="row between"><span class="small muted">假设合格窗口</span><span class="mono small">0.03–0.45 mm</span></div><div class="freeze small" id="gateVerdict"></div></div>
+  <div class="panel pad nodepanel"><div class="row between"><h2>独立节点反馈模拟</h2><span class="chip warn">虚构记录</span></div><div class="row between wrap small"><span>A 与 M02 · 20 次开合只算 1 件</span><span class="muted">点选站点 · 左 A / 右 B</span></div><div class="node-grid" id="nodes" aria-label="六对模拟首制记录"></div><div class="node-status"><p class="small muted" id="site">点选站点查看配对信息</p><div class="row between small"><span id="runID" class="mono">模拟站点 01</span><span id="nodeNote" class="muted">等待虚构记录回传</span></div><div class="cycle-row"><span class="mono" id="cycleCount">00 / 20</span><span class="cycle-track" aria-hidden="true"><i id="cycleFill"></i></span></div><div class="summary3" id="pairSummary"><div><b class="mono coral" id="aPass">—</b><span class="small muted">A 首制通过</span></div><div><b class="mono mint" id="bPass">—</b><span class="small muted">B 首制通过</span></div><div><b class="mono" id="pairNum">0/6</b><span class="small muted">有效配对</span></div></div></div><div class="row between wrap"><span class="audit" id="auditState">缺证则冻结 · 有效记录按对计费（示例）</span><button class="small" id="runPairs">载入六对记录</button></div></div>
+ </div>
+</section>
+<section id="step4" class="screen" data-screen-label="05 计分迭代" hidden>
+ <div class="heading"><div><h1>一次退步，抵消一次改善</h1><p>用获授权的失败反馈改进策略，再换新任务与新设备复测。</p></div><span class="chip warn">模拟计分 · 无排名或结算</span></div>
+ <div class="endgrid">
+  <div class="panel pad stack"><div class="row between wrap"><h2>M02 · 配对净改善</h2><span class="chip" id="hypothetical"></span></div>
+  <div class="row between"><div id="deltaScore" class="score-big mint" aria-live="polite"></div><div class="small muted" id="outcome"></div></div>
+  <div class="formula" id="formula"></div>
+  <div class="row wrap small controls"><button id="regress">增加一次退步</button><button id="clean">恢复样例</button></div>
+  <div class="freeze"><p class="small muted">尝试绕过验收条件</p><div class="row small controls"><button id="relax">把摆角改成 90°</button><button id="hideFail">隐瞒失败记录</button></div></div>
+  <p class="small gold" id="warning" role="status"></p></div>
+  <div class="panel pad stack feedback"><div class="row between"><h2>从失效反馈到新策略</h2><span class="chip mono" id="version">M02 · v1 → v2</span></div><div class="pipeline"><div class="pipe"><i>01</i><div><b id="failSignal">记录失效条件</b><span class="muted">仅授权记录进入开发集</span></div></div><div class="pipe" id="strategy2"><i>02</i><div><b id="strategyRule">调整设计策略</b><span class="muted" id="strategyHint">测试更大的偏差范围</span></div></div><div class="pipe" id="holdout"><i>03</i><div><b>冻结新版，留出复测</b><span class="muted" id="holdoutState">新机构与未见设备 · 待验证</span></div></div></div><div class="formula"><b class="mint">结算规则</b> <span id="rewardText">正式权重待跨站新批复测，资金未结算</span><br><span class="muted">链下测试按有效配对付固定费用，成败同价。</span></div><button id="nextRound" class="primary">模拟更新策略 →</button></div>
+ </div>
+</section>
+</main>
+<footer class="footer"><div class="foot-nav"><button class="icon-btn" id="prev" title="上一页 (←)" aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button><button class="icon-btn" id="next" title="下一页 (→)" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button></div><p class="sub" id="subtitle">提交转轴与动作要求，冻结基线 A。</p><span class="clock mono" id="clock">01 / 05</span><div class="progress" aria-hidden="true"><i id="progress"></i></div></footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript>启用 JavaScript 后可使用离线演示。</noscript>
+<script>/* AssetFix · offline hinge inspection illustration. World Z is the screw axis.
+   drawHinge(canvas, options) projects solid meshes into a CSS-sized Canvas 2D.
+   Source dimensions are in mm. The rendered cutaway exaggerates local clearances. */
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const RAD = Math.PI / 180;
+  const TOP = 2.54;
+  const SEAT = 0;
+  const BODY_FLOOR = -2.62;
+  const NUT_FLOOR = -2.36;
+  const SHOULDER = 1.02;
+  const NUT_AF = 1.34;
+  const REVISIONS = [
+    [10.04, 8.27, 5.94],
+    [10.28, 8.27, 5.94],
+    [10.28, 8.27, 5.73],
+    [10.65, 8.70, 5.39],
+  ];
+  const M = {
+    body: [53, 83, 106], bevel: [73, 109, 135], bodyTop: [64, 96, 120],
+    section: [87, 124, 148], cavity: [29, 54, 71], dark: [21, 43, 58],
+    mint: [85, 191, 162], mintTop: [135, 231, 203], mintRim: [152, 245, 217],
+    mintInner: [50, 131, 115], stripe: [44, 132, 121],
+    steel: [159, 181, 198], steelTop: [197, 216, 229], edge: [214, 233, 240],
+    socket: [43, 65, 81], thread: [127, 151, 169], threadEdge: [165, 189, 206],
+    brass: [195, 132, 62], brassTop: [234, 173, 92], brassRim: [250, 197, 120],
+  };
+
+  const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+  const valid = (n, fallback = 0) => Number.isFinite(n) ? n : fallback;
+  const polar = (r, t, z) => [r * Math.cos(t), r * Math.sin(t), z];
+  const range = (n, start = 0, end = TAU) => Array.from({length: n + 1}, (_, i) => start + (end - start) * i / n);
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  function unit(v) {
+    const length = Math.hypot(...v) || 1;
+    return v.map(n => n / length);
+  }
+  function normal([a, b, c]) {
+    const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2];
+    const u = c[0] - a[0], v = c[1] - a[1], w = c[2] - a[2];
+    return unit([y * w - z * v, z * u - x * w, x * v - y * u]);
+  }
+  function face(mesh, material, points) {
+    mesh.push({points, normal: normal(points), material});
+  }
+  const polygonRadius = (apothem, sides, t) => {
+    const width = TAU / sides;
+    const a = Math.atan2(Math.sin(t), Math.cos(t));
+    return apothem / Math.cos(a - width * Math.round(a / width));
+  };
+  const hex = (apothem, t) => polygonRadius(apothem, 6, t);
+  const circular = radius => () => radius;
+  const ring = (angles, radius, z) => angles.map(t => polar(radius(t), t, z));
+
+  // Join two levels of a lathed surface. The same operation caps annular faces.
+  function join(mesh, material, a, b, reverse = false) {
+    for (let i = 1; i < a.length; i++) {
+      const vertices = [a[i - 1], a[i], b[i], b[i - 1]];
+      face(mesh, material, reverse ? vertices.reverse() : vertices);
+    }
+  }
+  function rim(mesh, angles, levels, inward = false) {
+    const rings = levels.map(([z, radius]) => ring(angles, radius, z));
+    for (let i = 1; i < rings.length; i++) join(mesh, levels[i][2], rings[i - 1], rings[i], inward);
+    return rings;
+  }
+
+  function housing(slot) {
+    const mesh = [];
+    // Open-front section. Mesh surfaces complete the bore and hexagonal pocket.
+    const start = 153 * RAD, end = 387 * RAD;
+    const angles = [...new Set([...range(44, start, end), ...range(12).map(t => t + 30 * RAD).filter(t => t > start && t < end)])]
+      .sort((a, b) => a - b);
+    const outline = (x, y) => t => (Math.abs(Math.cos(t) / x) ** 5 + Math.abs(Math.sin(t) / y) ** 5) ** -.2;
+    const outer = rim(mesh, angles, [
+      [BODY_FLOOR, outline(2.83, 1.96)], [BODY_FLOOR + .16, outline(3, 2.13), M.bevel],
+      [-.22, outline(3, 2.13), M.body], [SEAT, outline(2.78, 1.91), M.bevel],
+    ]);
+    const pocket = t => hex(slot, t);
+    const inner = rim(mesh, angles, [
+      [BODY_FLOOR, t => pocket(t) + .11], [BODY_FLOOR + .14, pocket, M.bevel],
+      [-.67, pocket, M.cavity], [-.67, circular(.86), M.section],
+      [-.14, circular(.86), M.dark], [SEAT, circular(1.17), M.cavity],
+    ], true);
+    join(mesh, M.bodyTop, outer[3], inner[5]);
+    join(mesh, M.body, outer[0], inner[0], true);
+    for (const i of [0, angles.length - 1]) {
+      const cut = (pts, color) => face(mesh, color, i === 0 ? pts.reverse() : pts);
+      const side = k => outer[k][i], wall = k => inner[k][i];
+      cut([side(0), wall(0), wall(1), side(1)], M.bevel);
+      const topOfPocket = [side(2)[0], side(2)[1], -.67];
+      cut([side(1), wall(1), wall(2), topOfPocket], M.section);
+      cut([topOfPocket, wall(3), wall(4), wall(5), side(3), side(2)], M.section);
+    }
+    return mesh;
+  }
+
+  function screw() {
+    const mesh = [];
+    const angles = range(48, 30 * RAD, TAU + 30 * RAD);
+    const socket = (r) => t => hex(r, t);
+    rim(mesh, angles, [
+      [-3.02, circular(.53)], [-2.88, circular(.66), M.edge],
+      [0, circular(.66), M.thread], [0, circular(SHOULDER), M.steel],
+      [.16, circular(SHOULDER), M.edge], [TOP, circular(SHOULDER), M.steel],
+      [TOP, circular(1.23), M.steel], [TOP + .10, circular(1.46), M.edge],
+      [TOP + .57, circular(1.46), M.steel], [TOP + .76, circular(1.27), M.edge],
+      [TOP + .76, socket(.56), M.steelTop], [TOP + .66, socket(.48), M.edge],
+      [TOP + .33, socket(.48), M.socket],
+    ]);
+    const socketFloor = ring(range(6, 30 * RAD, TAU + 30 * RAD), socket(.48), TOP + .33);
+    face(mesh, M.dark, socketFloor.slice(0, 6));
+    // Shallow helical thread ridges. Their front facets sort along with the other solids.
+    const helix = range(144, 0, TAU * 9).map(t => ({t, z: -2.89 + .306 * t / TAU}));
+    const root = helix.map(({t, z}) => polar(.66, t, z));
+    const peak = helix.map(({t, z}) => polar(.755, t, z + .048));
+    const shoulder = helix.map(({t, z}) => polar(.66, t, z + .106));
+    join(mesh, M.threadEdge, root, peak);
+    join(mesh, M.thread, peak, shoulder);
+    return mesh;
+  }
+
+  function nut() {
+    const mesh = [];
+    const angles = range(6, 30 * RAD, TAU + 30 * RAD);
+    const full = t => hex(NUT_AF, t), bevel = t => hex(NUT_AF - .17, t);
+    const outer = rim(mesh, angles, [
+      [NUT_FLOOR, bevel], [NUT_FLOOR + .17, full, M.brassRim],
+      [-1.02, full, M.brass], [-.85, bevel, M.brassRim],
+    ]);
+    const bore = rim(mesh, angles, [[NUT_FLOOR, circular(.69)], [-.85, circular(.69), M.brass]], true);
+    join(mesh, M.brassTop, outer[3], bore[1]);
+    join(mesh, M.brass, outer[0], bore[0], true);
+    return mesh;
+  }
+
+  function arm(bore, top) {
+    const mesh = [];
+    const angles = range(96);
+    const radius = t => {
+      const x = Math.cos(t), y = Math.abs(Math.sin(t));
+      const hub = 1.69;
+      if (x <= 0) return hub;
+      const tipX = 4.26, tipR = .76;
+      const edge = Math.min(tipX / x, .76 / Math.max(y, .0001));
+      const disc = tipR * tipR - (tipX * y) ** 2;
+      return Math.max(hub, edge, disc > 0 ? tipX * x + Math.sqrt(disc) : 0);
+    };
+    const hubTop = top;
+    const armTop = .77;
+    const outer = rim(mesh, angles, [
+      [.04, t => radius(t) - .10], [.14, radius, M.mintRim],
+      [armTop - .13, radius, M.mint], [armTop, t => radius(t) - .10, M.mintRim],
+    ]);
+    const blendHub = rim(mesh, angles, [
+      [armTop, circular(1.57)], [armTop + .16, circular(1.54), M.mintRim],
+      [hubTop - .14, circular(1.54), M.mint], [hubTop, circular(1.41), M.mintRim],
+    ]);
+    const inner = rim(mesh, angles, [
+      [.04, circular(bore + .08)], [.15, circular(bore), M.mintInner],
+      [hubTop - .13, circular(bore), M.mintInner], [hubTop, circular(bore + .08), M.mintRim],
+    ], true);
+    join(mesh, M.mintTop, outer[3], blendHub[0]);
+    join(mesh, M.mintTop, blendHub[3], inner[3]);
+    join(mesh, M.mint, outer[0], inner[0], true);
+    // Three shallow reference grooves make rotation easy to read in a small panel.
+    for (const x of [3.65, 3.92, 4.19]) {
+      face(mesh, M.stripe, [[x, -.32, armTop + .004], [x + .055, -.32, armTop + .004],
+        [x + .055, .32, armTop + .004], [x, .32, armTop + .004]]);
+    }
+    return mesh;
+  }
+
+  const screwMesh = screw();
+  const nutMesh = nut();
+  const models = REVISIONS.map(([slotMm, boreMm, thicknessMm]) => {
+    const slot = NUT_AF + (slotMm - 10) * 1.06;
+    const bore = SHOULDER + .20 * (boreMm - 8);
+    const armTop = TOP - 1.91 * (6 - thicknessMm);
+    return {slot, bore, armTop, housing: housing(slot), arm: arm(bore, armTop)};
+  });
+
+  function trace(ctx, points) {
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+  }
+  function segment(ctx, points, color, width = 1, dash = []) {
+    trace(ctx, points);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function disc(ctx, [x, y], r, color) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = color; ctx.fill();
+  }
+  function shade(material, n, camera) {
+    const key = Math.max(0, dot(n, camera.key));
+    const fill = Math.max(0, dot(n, camera.fill));
+    const rimLight = Math.max(0, dot(n, camera.rim));
+    const intensity = .55 + .42 * key + .14 * fill + .17 * rimLight;
+    const highlight = material === M.steel || material === M.edge || material === M.threadEdge
+      ? 34 * Math.pow(Math.max(0, dot(n, camera.gloss)), 18) : 0;
+    const rgb = material.map((x, i) => clamp(Math.round(x * intensity + highlight + (i === 2 ? 6 : 0)), 0, 255));
+    return `rgb(${rgb.join(',')})`;
+  }
+
+  window.drawHinge = function drawHinge(canvas, options = {}) {
+    if (!canvas || typeof canvas.getContext !== 'function') return;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
+    const dpr = clamp(valid(window.devicePixelRatio, 1), 1, 1.5);
+    const pixelW = Math.round(width * dpr), pixelH = Math.round(height * dpr);
+    if (canvas.width !== pixelW || canvas.height !== pixelH) {
+      canvas.width = pixelW;
+      canvas.height = pixelH;
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(pixelW / width, 0, 0, pixelH / height, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const variant = clamp(Math.round(valid(options.variant)), 0, 3);
+    const model = models[variant];
+    const compact = !!options.compact;
+    const spread = clamp(valid(options.spread), 0, 1);
+    const theta = valid(options.angle) - .20;
+    const c = Math.cos(theta), s = Math.sin(theta);
+    const yaw = .22 + valid(options.yaw);
+    const pitch = clamp(.35 + valid(options.pitch), -.26, 1.05);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const right = [cy, -sy, 0], up = [-sy * sp, -cy * sp, cp], front = [sy * cp, cy * cp, sp];
+    const toward = (x, y, z) => unit([right[0] * x + front[0] * y, right[1] * x + front[1] * y, z]);
+    const camera = {key: toward(-.69, .45, .97), fill: toward(.82, .60, .19), rim: toward(.29, -.63, .75), gloss: toward(-.35, 1, .58)};
+    const shaftOffset = 1.68 * spread;
+    const armOffset = .72 * spread + (variant === 3 ? .11 * (1 + Math.sin(theta * 2)) : 0);
+    const housingOffset = -.26 * spread;
+    const nutOffset = -1.40 * spread - (variant === 0 ? .13 : 0);
+    const wiggle = variant === 3 ? .12 * Math.sin(theta * 2.3) : 0;
+    const wiggleX = wiggle * cy, wiggleY = -wiggle * sy;
+    const moveArm = ([x, y, z]) => [x * c - y * s + wiggleX, x * s + y * c + wiggleY, z + armOffset];
+    const offset = z => p => [p[0], p[1], p[2] + z];
+
+    const batch = [];
+    let minX = -3.30, maxX = 3.25;
+    let minY = -3.17 - 1.40 * spread, maxY = 3.42 + 1.55 * spread;
+    function collect(mesh, transform, rotate = false) {
+      for (const f of mesh) {
+        let n = f.normal;
+        if (rotate) n = [n[0] * c - n[1] * s, n[0] * s + n[1] * c, n[2]];
+        if (dot(n, front) <= .002) continue;
+        let depth = 0;
+        const points = f.points.map(p => {
+          const world = transform(p);
+          const x = dot(world, right), y = dot(world, up);
+          depth += dot(world, front);
+          minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+          minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+          return [x, y];
+        });
+        batch.push({points, depth: depth / points.length, color: shade(f.material, n, camera)});
+      }
+    }
+    collect(model.housing, offset(housingOffset));
+    collect(screwMesh, offset(shaftOffset));
+    collect(nutMesh, offset(nutOffset));
+    collect(model.arm, moveArm, true);
+
+    const padX = compact ? 12 : 22, padY = compact ? 12 : 17;
+    const scale = Math.max(1, Math.min((width - padX * 2) / (maxX - minX + .75), (height - padY * 2) / (maxY - minY + .58)));
+    const originX = width / 2 - scale * (minX + maxX) / 2;
+    const originY = height / 2 + scale * (minY + maxY) / 2;
+    const screen = ([x, y]) => [originX + x * scale, originY - y * scale];
+    const project = p => screen([dot(p, right), dot(p, up)]);
+
+    const ground = project([0, 0, -3.04 - 1.47 * spread]);
+    ctx.save();
+    ctx.translate(ground[0], ground[1] + scale * .2);
+    ctx.scale(scale * 3.7, scale * .65);
+    const shadow = ctx.createRadialGradient(0, 0, .10, 0, 0, 1);
+    shadow.addColorStop(0, 'rgba(0,8,14,.64)');
+    shadow.addColorStop(1, 'rgba(0,8,14,0)');
+    ctx.fillStyle = shadow; ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+    if (!compact && pitch > .04) {
+      const planeZ = -3.48 - 1.40 * spread;
+      const groundRing = range(48).map(t => project(polar(3.33, t, planeZ)));
+      segment(ctx, groundRing, 'rgba(131,174,196,.18)', 1, [3, 6]);
+      const axis = [project([0, 0, planeZ]), project([0, 0, TOP + .97 + shaftOffset])];
+      segment(ctx, axis, 'rgba(149,194,212,.24)', 1, [3, 5]);
+    }
+
+    batch.sort((a, b) => a.depth - b.depth);
+    ctx.lineWidth = .52;
+    for (const item of batch) {
+      trace(ctx, item.points.map(screen));
+      ctx.closePath();
+      ctx.strokeStyle = ctx.fillStyle = item.color;
+      ctx.fill(); ctx.stroke();
+    }
+
+    const risk = options.risk ?? ['both', 'clamp', 'ok', 'loose'][variant];
+    if (risk !== 'none') {
+      const coral = '#ff8a69', amber = '#f5bb63', mint = '#8df0d5';
+      const isClamp = risk === 'clamp' || risk === 'both';
+      const isNut = risk === 'nut' || risk === 'both';
+      const loose = risk === 'loose';
+      const accepted = risk === 'ok';
+      const line = (p, color, dashed) => {
+        segment(ctx, p, 'rgba(11,28,38,.78)', 3.7);
+        segment(ctx, p, color, compact ? 1.3 : 1.75, dashed ? [4, 3] : []);
+      };
+      const arcCenter = Math.PI / 2 - yaw;
+      if (isClamp || loose || accepted) {
+        const color = isClamp ? coral : loose ? amber : mint;
+        const z0 = model.armTop + armOffset + .015, z1 = TOP + shaftOffset;
+        const outer = 1.53;
+        const arc = range(30, arcCenter - 1.25, arcCenter + 1.25);
+        line(arc.map(t => project(polar(outer, t, z0))), color, true);
+        const t = arcCenter + 1.25;
+        const a = project(polar(outer, t, z0)), b = project(polar(outer, t, z1));
+        const sign = a[0] <= originX ? -1 : 1;
+        const step = compact ? 8 : 12;
+        line([a, [a[0] + step * sign, a[1]], [b[0] + step * sign, b[1]], b], color, false);
+        disc(ctx, a, compact ? 2 : 2.55, color);
+      }
+      if (isNut || loose || accepted || risk === 'clamp') {
+        const color = isNut ? coral : loose ? amber : accepted ? mint : amber;
+        const z = -1.70 + nutOffset;
+        const arc = range(30, arcCenter - 1.18, arcCenter + 1.18);
+        const pocketMark = t => project(polar(hex(model.slot, t) + .06, t, z));
+        line(arc.map(pocketMark), color, true);
+        const at = pocketMark(arcCenter - 1.10);
+        const step = compact ? 10 : 15;
+        const end = [at[0] + step * 2, at[1] + step * .65];
+        line([at, [at[0] + step, end[1]], end], color, false);
+        disc(ctx, end, compact ? 2 : 2.55, color);
+      }
+    }
+  };
+})();
+</script>
+<script>(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q));
+ const revs=[
+  {id:'M01',code:'B-01',name:'只改螺母槽',values:[10.28,8.27,5.94],note:'螺母槽放宽，轮毂维持原厚度。轴向余量在示例偏差下不足。',risk:'clamp'},
+  {id:'M02',code:'B-02',name:'协同调公差',values:[10.28,8.27,5.73],note:'同时调整螺母槽和轮毂厚度，满足本演示的三项尺寸窗口。',risk:'ok'},
+  {id:'M03',code:'B-03',name:'整体放宽',values:[10.65,8.70,5.39],note:'增加装配余量，也放宽转孔；可能转成松旷。',risk:'loose'}
+ ];
+ const base=[10.04,8.27,5.94];
+ const seeded=[[0,1],[0,1],[1,1],[1,1],[0,0],[1,1]];
+ const subtitles=[
+  'AssetFix 让设计策略在未知任务上竞争，再用独立制造反馈检验其表现。',
+  'Miner 提交可重复执行的策略，统一预算下运行未知任务。这里只演示三条规则。',
+  '几何条件变好仍需检查松旷、摩擦和带载动作。',
+  '假设 M02 已通过后续仿真并入围。随机派单，失败留在分母，跨环境复测。',
+  '首期优化已有结构，后续按功能生成设计，长期从图片和运动参考走向制造。'
+ ];
+ const emptyPairs=()=>seeded.map(()=>[-1,-1]);
+ const set={step:0,selected:1,angle:0,error:.14,spread:0,yaw:0,pitch:0,rotate:true,pairs:emptyPairs(),auto:false,started:0,elapsed:0,regress:false,version:1,toastTimer:0,job:null};
+ const sampleJob={filename:"带肩螺钉转轴 · 内置参数模型",angle:120,cycles:20,load:50,process:"FDM / PETG"};
+ const duration=48;
+ const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ const mixed=(a,b,t)=>a+(b-a)*ease(t);
+ const value=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+ const sign=v=>(v>0?'+':'')+v.toFixed(2);
+ const chosen=()=>revs[set.selected];
+ function setStep(n){
+    const step=(n+5)%5;stopPlayback();set.job=sampleJob;
+    if(step===1)set.error=.14;if(step!==2)set.spread=0;
+    if(step>=3){
+      if(set.selected!==1||set.error!==.14)showToast('已切回通过示例预检的 M02 · 冻结偏差 ±0.14 mm');
+      set.selected=1;set.error=.14;
+      if(step===4&&!set.pairs.some(p=>p[0]>=0)){scenario(0);showToast('已载入固定的 M02 六对虚构记录')}
+    }
+    set.step=step;show();window.scrollTo(0,0)
+ }
+ function showToast(text){const el=$('toast');el.textContent=text;el.hidden=false;clearTimeout(set.toastTimer);set.toastTimer=setTimeout(()=>el.hidden=true,2200);}
+ function show(){
+  all('.screen').forEach((x,i)=>{x.hidden=i!==set.step;x.dataset.screenLabel=`0${i+1} ${['提交任务','Miner 竞标','3D 对比','独立验证','奖励与迭代'][i]}`;});
+  all('.nav button').forEach((x,i)=>{if(i===set.step)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});
+  $('clock').textContent=`0${set.step+1} / 05`;$('subtitle').textContent=subtitles[set.step];$('progress').style.width=`${set.step*25}%`;
+  updatePlaybackButton();
+  if(set.step===1)updateMiner();if(set.step===2)updateCompare();if(set.step===3)updateValidator();if(set.step===4)updateRanking();
+  draw();
+ }
+ function selectMiner(i){set.selected=Math.max(0,Math.min(2,i));updateMiner();updateCompare();updateValidator();draw()}
+ function updateMiner(){
+  const r=chosen();all('.miner').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===set.selected)));
+  $('minerCode').textContent=r.code;$('minerName').textContent=r.name;
+  [$('dimNut'),$('dimHole'),$('dimHub')].forEach((el,i)=>el.textContent=r.values[i].toFixed(2));
+  const job=set.job??sampleJob;
+  const status=set.job?'基线 A 已锁定':'内置任务 · 基线 A';
+  $('lockedText').textContent=`${status} · 摆角 ${job.angle}° · 连续 ${job.cycles} 次 · 负载 ${job.load} g · ${job.process}`;
+ }
+ const round2=n=>Math.round(n*100)/100;
+ function margins(dims,err=set.error){return [dims[0]-10-err,dims[1]-8-err,6-dims[2]-err].map(round2)}
+ function bands(dims,error=set.error){
+  const upper=margins(dims,-error);
+  return margins(dims,error).map((min,i)=>({min,max:upper[i],ok:min>=.03&&upper[i]<=.45}));
+ }
+ function riskFor(variant){
+  const [nut,hole,axial]=bands(variant===0?base:revs[variant-1].values);
+  if(axial.min<.03)return nut.min<.03?'both':'clamp';
+  if(nut.min<.03||hole.min<.03)return 'nut';
+  return [nut,hole,axial].some(x=>!x.ok)?'loose':'ok';
+ }
+ const riskText={both:'夹紧与装配风险',clamp:'转片夹紧风险',nut:'装配干涉风险',loose:'间隙过大',ok:'满足示例预检'};
+ function renderStatus(el,variant){
+  const risk=riskFor(variant);
+  el.textContent=riskText[risk];
+  el.className=`chip ${risk==='ok'?'mint':risk==='loose'?'warn':'danger'}`;
+ }
+ function updateCompare(){
+  const r=chosen(),a=margins(base),b=margins(r.values);
+  $('compareSelect').value=String(set.selected+1);$('compareID').textContent=r.id;$('compareName').textContent=r.name;
+  $('errLabel').textContent=`±${set.error.toFixed(2)} mm`;
+  $('errorRange').value=set.error.toFixed(2);
+  $('aNut').textContent=`${sign(a[0])} mm`;$('aAxial').textContent=`${sign(a[2])} mm`;
+  $('bNut').textContent=`${sign(b[0])} mm`;$('bAxial').textContent=`${sign(b[2])} mm`;
+  renderStatus($('statusA'),0);
+  renderStatus($('statusB'),set.selected+1);
+  $('explode').setAttribute('aria-pressed',String(set.spread>0));$('explode').textContent=set.spread>0?'合拢结构':'分解结构';
+  $('motion').setAttribute('aria-pressed',String(set.rotate));$('motion').textContent=set.rotate?'暂停动作':'播放动作';
+ }
+ function updateValidator(){
+  const r=chosen(),windows=bands(r.values);
+  $('gateRevision').textContent=r.code;
+  $('gateError').textContent=`±${set.error.toFixed(2)} mm`;
+  const names=['螺母槽余量','转孔余量','轴向余量'];
+  const rows=windows.map(({min,max,ok},i)=>`<div class="gate"><span>${names[i]}</span><span class="mono ${ok?'pass':'fail'}">${sign(min)} ~ ${sign(max)} mm</span><span class="${ok?'mint':'coral'}">${ok?'通过':'越界'}</span></div>`);
+  rows.push('<div class="gate"><span>保护接口</span><span class="pass">保留</span><span class="muted">示例规则</span></div>');
+  rows.push('<div class="gate"><span>整机碰撞 / 摩擦</span><span class="gold">未计算</span><span class="muted">待实体测试</span></div>');
+  $('gates').innerHTML=rows.join('');
+  const ok=windows.every(x=>x.ok);
+  $('gateVerdict').innerHTML=ok?'<b class="mint">尺寸合格，假设仿真入围</b><br><span class="muted">正式评测还须逐项验证功能、结构、精度和成本。</span>':'<b class="coral">示例尺寸窗口未通过</b><br><span class="muted">未入围，不计分。</span>';
+  drawNodes();
+ }
+ function drawNodes(){
+  $('nodes').innerHTML='';
+  const site=set.site??0;set.site=site;
+  $('site').textContent='N0'+(site+1)+' · 设备 '+['α','β','γ','δ','ε','ζ'][site]+' · PETG 批次 '+(11+site)+' · '+(['B → A','A → B','B → A','B → A','A → B','A → B'][site]);
+  set.pairs.forEach((p,i)=>{
+   const b=document.createElement('button');b.type='button';b.className='node'+(p[0]>=0&&p[1]>=0?' on':'');b.setAttribute('aria-label',`虚构配对 NODE 0${i+1}`);
+   b.innerHTML=`<span class="mono">N0${i+1}</span><span class="pair-icons"><span class="outcome ${p[0]===1?'pass':p[0]===0?'fail':''}">${p[0]===1?'✓':p[0]===0?'×':'A'}</span><span class="outcome ${p[1]===1?'pass':p[1]===0?'fail':''}">${p[1]===1?'✓':p[1]===0?'×':'B'}</span></span>`;
+   b.setAttribute('aria-pressed',String(i===set.site));
+   b.onclick=()=>{stopPlayback();set.site=i;drawNodes()};$('nodes').append(b);
+  });
+  const done=set.pairs.filter(x=>x[0]>=0&&x[1]>=0).length;
+  $('pairNum').textContent=`${done}/6`;
+  $('aPass').textContent=done?`${set.pairs.filter(x=>x[0]===1&&x[1]>=0).length}/${done}`:'—';
+  $('bPass').textContent=done?`${set.pairs.filter(x=>x[1]===1&&x[0]>=0).length}/${done}`:'—';
+  if(!set.auto){
+    $('cycleCount').textContent=done===6?'20 / 20':'— / 20';
+    $('cycleFill').style.width=done===6?'100%':'0%';
+    $('runID').textContent='模拟样例';
+  }
+  $('nodeNote').textContent=done===6?'模拟记录完成 · 非传感器数据':done?`虚构回传 · ${done} / 6 对`:'等待独立回传';
+  $('auditState').textContent=done===6?'含双失败 · 每对同价 · 证据缺失则冻结':'缺证则冻结 · 证据有效即付节点固定费用';
+ }
+ function delta(){
+  let wins=0,losses=0,valid=0,a=0,b=0;
+  for(const p of set.pairs){if(p[0]<0||p[1]<0)continue;valid++;a+=p[0];b+=p[1];if(p[0]===0&&p[1]===1)wins++;if(p[0]===1&&p[1]===0)losses++}
+  return {wins,losses,valid,a,b,net:wins-losses,score:valid?Math.max(0,wins-losses)/valid:0}
+ }
+ function scenario(n,flag=''){
+    set.loss=n;set.flag=flag;set.version=1;set.pairs=seeded.map(p=>p.slice());
+    if(n>0)set.pairs[5]=[1,0];if(n>1)set.pairs[3]=[1,0];
+ }
+ function updateRanking(){
+   const d=delta(),full=d.valid===6,f=set.flag,n=d.losses;
+   const off=!!f||!full;
+   $('hypothetical').textContent= f==='cut'?'取消资格':f==='hide'?'冻结复核':full?'待新批复测':'记录未齐';
+   $('deltaScore').textContent=off?'—':(d.net>0?'+':'')+d.net+'/6';
+   $('outcome').textContent= f==='hide'?'应交 6 对 · 缺 1 对':d.wins+' 对修好 · '+n+' 对退步';
+   $('formula').textContent= f==='cut'?'原任务要求 120°，擅自缩小摆角，整题不得分。':f==='hide'?'N05 的双失败记录被隐瞒。保留原始分母，停止计分。':full?'ΔS = ('+d.wins+' − '+n+') ÷ 6 = '+d.score.toFixed(3):'未收齐六对，不能计算完整样例。';
+   $('regress').textContent=off?'载入完整样例':n===2?'重置退步':n?'再增加一次退步':'增加一次退步';
+   $('warning').textContent=f?'请恢复原样例后继续。模拟未修改原始记录。':full?(d.net?'仅供解释公式。数字预检不产生奖励。':'净改善为零，设计策略没有新增贡献。'):'有缺失记录，冻结结算。';
+   $('rewardText').textContent=off?'当前不可计分。':d.net>0?'跨环境复测确认正改善后，Validator 才能计入权重。':'本批无正向贡献。';
+   $('version').textContent=set.version===2?'M02 · v2 已冻结':'M02 · v1 → v2';
+   $('failSignal').textContent=n?'保留退步和成功记录':'保留失败和成功记录';
+   $('strategyRule').textContent=set.version===2?'拟议新版已冻结':'调整搜索范围';
+   $('strategyHint').textContent='提高对制造偏差的容忍度，限制松旷';
+   $('holdoutState').textContent=set.version===2?'待盲测，尚无实测结果':'新任务与新设备，独立验证';
+   $('nextRound').textContent=set.version===2?'已模拟冻结 · 等待新一轮复测':'模拟更新策略 →';
+   $('nextRound').disabled=off||set.version===2;
+ }
+ function draw(){
+  const rotation=set.angle;
+  const pose=(canvas,variant,which)=>{
+   if(!canvas.clientWidth||!canvas.clientHeight)return;
+   const risk=riskFor(variant);
+   let angle=.21*Math.sin(rotation);
+   if(which==='before'||which==='after'){
+    const goal=(set.job??sampleJob).angle;
+    const scale=risk==='clamp'||risk==='both'||risk==='nut'?.045:Math.min(goal,180)*Math.PI/360;
+    angle=scale*Math.sin(rotation);
+    $(which==='before'?'angleA':'angleB').textContent=`${Math.round(angle*180/Math.PI)}°`;
+   }
+   window.drawHinge(canvas,{variant,angle,yaw:set.yaw,pitch:set.pitch,spread:set.step===2?set.spread:0,risk,compact:set.step===2});
+  };
+  pose($('hero'),0,'hero');
+  pose($('candidate'),set.selected+1,'candidate');
+  pose($('before'),0,'before');
+  pose($('after'),set.selected+1,'after');
+ }
+ function updatePlaybackButton(){
+  $('auto').querySelector('span').textContent=set.auto?'暂停演示':set.elapsed?'继续演示':'一键自动演示';
+  $('auto').querySelector('use').setAttribute('href',set.auto?'#i-pause':'#i-play');
+ }
+ function stopPlayback(){
+  set.auto=false;
+  set.elapsed=0;
+  updatePlaybackButton();
+ }
+ function updateCycles(t){
+  const test=Math.max(0,(t-25)/1.63);
+  const done=Math.min(seeded.length,Math.floor(test));
+  const fraction=done===seeded.length?1:test-done;
+  $('runID').textContent=`模拟配对 0${Math.min(6,done+1)}`;
+  $('cycleCount').textContent=`${String(Math.floor(fraction*sampleJob.cycles)).padStart(2,'0')} / ${sampleJob.cycles}`;
+  $('cycleFill').style.width=`${fraction*100}%`;
+  set.pairs=seeded.map((pair,i)=>i<done?[...pair]:[-1,-1]);
+ }
+ function renderAt(t){
+  const priorStep=set.step;
+  const step=t<6.5?0:t<13.2?1:t<24.5?2:t<36.6?3:4;
+  set.step=step;
+  set.selected=step===1?(t<8.7?0:t<10.8?2:1):1;
+  set.job=t>=3.35?sampleJob:null;
+
+
+  set.spread=step===2?ease(value(t,16.2,17.9))*ease(1-value(t,18.9,20.5)):0;
+  set.error=step===2?Math.round(100*(.14+.15*ease(value(t,19.8,21.4))*(1-ease(value(t,22.4,23.7)))))/100:.14;
+  set.angle=(t-13.2)*1.55;
+  if(step<3){set.pairs=emptyPairs();set.flag='';set.version=1;set.site=0;}
+  if(step===3){set.site=Math.min(5,Math.max(0,Math.floor((t-25)/1.63)));updateCycles(t)}
+  if(step===4){
+   set.flag='';set.regress=t>=41;
+   set.version=t>=45?2:1;
+   set.pairs=seeded.map(pair=>[...pair]);
+   if(set.regress)set.pairs[5]=[1,0];
+  }
+  if(step!==priorStep||!$('step'+step).matches(':not([hidden])')){show();window.scrollTo(0,0)}
+  else {
+   if(step===1)updateMiner();
+   if(step===2)updateCompare();
+   if(step===3)updateValidator();
+   if(step===4)updateRanking();
+   draw();
+  }
+  $('progress').style.width=`${Math.round(t/duration*100)}%`;
+  if(step===0&&t>=3.35)$('subtitle').textContent='基线 A、受保护接口和验收动作已锁定。';
+  else if(step===2&&t>=22.5)$('subtitle').textContent='恢复冻结偏差 ±0.14 mm，进入固定的 M02 样例。';
+  else if(step===2&&t>=19.8)$('subtitle').textContent='额外压力测试 · 偏差变大，候选方案也会越界。';
+  else if(step===2)$('subtitle').textContent=subtitles[2];
+  else if(step===4&&t>=45)$('subtitle').textContent='v2 已冻结。下一轮验证使用从未见过的任务。';
+  else if(step===4&&t>=41)$('subtitle').textContent='一次退步抵消一次修好，净改善从 2/6 降到 1/6。';
+  else $('subtitle').textContent=subtitles[step];
+ }
+ let lastDraw=0;
+ function tick(now){
+  if(now-lastDraw>=24){
+   if(set.auto){
+    const t=Math.min(duration,(now-set.started)/1000);
+    set.elapsed=t;
+    renderAt(t);
+    if(t===duration){stopPlayback();showToast('自动演示完成 · 再次点击可重播')}
+   }else if(set.rotate&&!document.body.classList.contains('capture')&&set.step<3){
+    set.angle=now/750;
+    draw();
+   }
+   lastDraw=now;
+  }
+  requestAnimationFrame(tick);
+ }
+ function auto(){
+  if(set.auto){set.auto=false;set.rotate=false;updatePlaybackButton();if(set.step===2)updateCompare();return}set.rotate=true;
+  set.auto=true;
+  if(!set.elapsed){$('subtitle').textContent=subtitles[0];set.yaw=0;set.pitch=0;set.rotate=true;set.regress=false;set.version=1;set.pairs=emptyPairs();}
+  set.started=performance.now()-set.elapsed*1000;
+  updatePlaybackButton();
+  renderAt(set.elapsed);
+ }
+ function bind(){
+  all('.nav button').forEach(b=>b.onclick=()=>setStep(Number(b.dataset.step)));
+  $('prev').onclick=()=>setStep(set.step-1);$('next').onclick=()=>setStep(set.step+1);$('auto').onclick=auto;
+  $('full').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{showToast('请用浏览器菜单进入全屏投屏')}};
+  all('.miner').forEach((b,i)=>b.onclick=()=>{stopPlayback();set.error=.14;selectMiner(i)});$('goCompare').onclick=()=>setStep(2);
+  $('compareSelect').onchange=()=>{stopPlayback();selectMiner(Number($('compareSelect').value)-1)};
+  $('errorRange').oninput=e=>{stopPlayback();set.error=Number(e.target.value);updateCompare();updateValidator();draw()};
+  $('explode').onclick=()=>{stopPlayback();set.spread=set.spread?0:1;updateCompare();draw()};$('motion').onclick=()=>{stopPlayback();set.rotate=!set.rotate;updateCompare()};
+  $('reset').onclick=()=>{stopPlayback();set.error=.14;updateCompare();draw()};
+  $('runPairs').onclick=()=>{stopPlayback();scenario(0);drawNodes();showToast('已载入六对虚构记录。到 05 查看净改善。')};
+  $('regress').onclick=()=>{stopPlayback();scenario(set.flag||delta().valid<6?0:(delta().losses+1)%3);updateRanking()};
+  $('clean').onclick=()=>{stopPlayback();scenario(0);updateRanking()};
+  for(const [id,f] of [['relax','cut'],['hideFail','hide']])$(id).onclick=()=>{stopPlayback();set.flag=f;set.version=1;updateRanking()};
+  $('nextRound').onclick=()=>{stopPlayback();set.version=2;updateRanking();showToast('模拟冻结 v2 · 新任务与未见设备待验证')};
+  $('taskForm').onsubmit=e=>{e.preventDefault();setStep(1)};
+  document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;if(e.code==='Space'&&document.activeElement?.tagName==='BUTTON')return;if(e.code==='ArrowRight'){e.preventDefault();setStep(set.step+1)}else if(e.code==='ArrowLeft'){e.preventDefault();setStep(set.step-1)}else if(e.code==='Space'){e.preventDefault();auto()}else if(e.key.toLowerCase()==='f')$('full').click()});
+  const canvases=all('canvas');let dragging=null;
+  canvases.forEach(c=>{c.addEventListener('pointerdown',e=>{stopPlayback();dragging={x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!dragging)return;set.yaw+=Math.max(-.12,Math.min(.12,(e.clientX-dragging.x)*.008));set.pitch+=Math.max(-.12,Math.min(.12,(e.clientY-dragging.y)*.008));set.yaw=Math.max(-.7,Math.min(.7,set.yaw));set.pitch=Math.max(-.18,Math.min(.55,set.pitch));dragging={x:e.clientX,y:e.clientY};draw()});c.addEventListener('pointerup',()=>dragging=null);c.addEventListener('pointercancel',()=>dragging=null)});
+  window.addEventListener('resize',draw);window.addEventListener('beforeunload',()=>{if(set.auto)set.auto=false});
+ }
+ const capture=new URLSearchParams(location.search).has('capture');
+ document.body.classList.toggle('capture',capture);
+ window.__assetfixDuration=duration;
+ window.__assetfixFrame=t=>renderAt(Math.max(0,Math.min(duration,Number(t)||0)));
+ bind();
+ set.rotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ show();
+ if(!capture)requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
