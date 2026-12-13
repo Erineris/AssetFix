@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AssetFix 机械复现实验室</title>
+<style>
+:root{--ink:#172837;--gray:#566876;--paper:#f2f4f4;--green:#006a5b;--mint:#b4f2d5;--blue:#254fbe;--line:#d7dfe1;--red:#ac4223}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1120px;margin:auto;padding:22px 32px 35px}button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--green)}button,select{border:1px solid var(--line);background:white;border-radius:8px;padding:8px 13px;font-weight:550}button:disabled{opacity:.7;cursor:not-allowed}button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df9329;outline-offset:2px}button.on,.solid{background:var(--ink);color:white;border-color:var(--ink)}
+.row,header,nav,.opts,.metrics,.control{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,.control{justify-content:space-between}header{border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{font:bold 20px/1.2 system-ui;letter-spacing:-.7px}.brand i{display:inline-block;background:var(--green);width:16px;height:16px;margin-right:9px;transform:rotate(30deg);border:4px double white;vertical-align:-1px}.mono,.mark,output,big,.big{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}.muted,small,.mark{color:var(--gray);font-size:13px}.mark{letter-spacing:1.1px}.green{color:var(--green)}.warn{color:var(--red)}.status{font-size:13px;font-weight:600;background:#e4eee7;color:#176454;padding:4px 10px;border-radius:5px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.05vw,40px);letter-spacing:-.9px;line-height:1.25;margin:22px 0 7px}h2{font-size:21px;line-height:1.38}h3{font-size:17px}p{margin:7px 0 13px}nav{margin:14px 0 17px;border-bottom:1px solid var(--line);gap:20px}nav button{background:none!important;padding:9px 0;border:none;border-radius:0;border-bottom:3px solid transparent;color:var(--gray);font-size:15px}nav button.on{border-color:var(--green);color:var(--green);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(300px,1fr);gap:16px;margin-bottom:15px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.stage{background:#122533;color:#fff;border:0;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between}.stage .mark{color:#92b6c3}.stage small{color:#c4d2dc}.stage svg{display:block;width:100%;max-height:330px;min-height:220px}.stage button{color:#172837;background:var(--mint);border:0}.stage input{accent-color:#97ebcb;min-width:80px;flex:1}.opts{gap:6px;margin:12px 0}.opts button{font-size:13px;padding:7px 10px;flex-grow:1}.opts button.on{background:var(--green);border-color:var(--green)}.control{margin-top:10px;font-size:14px}output{font-weight:700}input[type=range]{width:100%;margin:8px 0;min-height:16px}.bar{height:1px;background:var(--line);margin:12px 0}.note{background:#ecf5f1;padding:13px 16px;border-radius:10px;color:#115c50;line-height:1.6;font-size:14px}.note.bad{background:#fcf0e7;color:#8d3b18}.note b{display:block;font-size:16px;margin-bottom:2px}
+.metrics{align-items:stretch;margin:12px 0;gap:7px}.metric{background:#f1f4f5;padding:11px 12px;border-radius:9px;flex:1;min-width:88px}.metric span{display:block;color:var(--gray);font-size:12px}.metric strong{font-size:23px;letter-spacing:-.8px;line-height:1.45;display:block;font-variant-numeric:tabular-nums}#cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:13px 0 9px}#cells button{font-size:13px;padding:7px 3px;color:var(--green);background:#e8f5ef;border-color:transparent}#cells button.fail{color:#933b18;background:#fff0e7}#cells button.current{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}#cells b{display:block;font-size:15px}summary{cursor:pointer;color:var(--green);font-weight:bold}details{margin-top:14px;font-size:14px}section[hidden]{display:none!important}.stack>*+*{margin-top:13px}.pair{display:grid;grid-template-columns:59px 1fr 1fr;align-items:center;gap:8px;margin:7px 0}.pair button{font-size:13px;padding:7px 4px}.pair .ok{color:var(--green);background:#e9f6ef;border-color:#c7e6d6}.pair .no{color:var(--red);background:#fff0e7;border-color:#ffdbc7}.pair .miss{background:#f4f5f7;color:var(--gray)}.big{font-size:30px;font-weight:700}ol{padding-left:20px}li{margin-bottom:9px}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:8px;margin-top:14px}.flow>div{background:#edf2f4;border-radius:10px;padding:14px;font-size:14px}.flow>div.focus{background:#13384a;color:white}.flow b{display:block;font-size:16px;margin-bottom:4px}.flow i{font:24px/1.5 system-ui;align-self:center;color:#647987}.flow .badge{font:12px ui-monospace,monospace;color:#437069;margin-bottom:8px;display:block}.flow .focus .badge{color:var(--mint)}.grid.two{grid-template-columns:1fr 1fr;margin-top:16px}footer{display:flex;gap:15px;justify-content:space-between;font-size:12px;color:var(--gray);margin-top:20px}a{color:var(--green)}.hint{padding:5px 0 0}.headline{font-size:15px;color:var(--gray)}
+@media(max-width:740px){main{padding:16px 14px}.grid,.grid.two{grid-template-columns:1fr}.card{padding:15px;border-radius:13px}.grid{gap:12px}header{gap:8px}.mark{font-size:11px}.brand{font-size:18px}nav{gap:0;justify-content:space-between}nav button{font-size:14px}#cells{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:1fr;gap:4px}.flow i{justify-self:center;transform:rotate(90deg);line-height:1}.flow>div{padding:12px}.metric{padding:9px;min-width:76px}.metric strong{font-size:20px}.stage svg{min-height:180px}h2{font-size:19px}.opts button{padding:7px 8px}.row{gap:7px}footer{flex-wrap:wrap}.flow .badge{margin:0}.headline{font-size:14px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+#jointRows{margin:12px 0}.jrow{display:grid;grid-template-columns:1.15fr 1fr auto;align-items:center;padding:9px 0;gap:6px;border-top:1px solid var(--line);font-size:13px}.jrow .mono{font-size:12px}.jrow b{min-width:54px;text-align:right}button.minor{padding:4px 7px;font-size:12px}#pivotCard label{font-size:14px}#pivotCard input{min-width:0;width:auto}#pivotCard svg{max-height:347px}#pivotCard small{font-size:12px}.jointopts button{padding:6px 8px}#p3 .flow{margin-bottom:15px}nav{flex-wrap:nowrap}nav button{white-space:nowrap}
+@media(max-width:830px){.jrow{grid-template-columns:1fr auto auto;font-size:12px;gap:4px}.jrow .mono{font-size:11px}.jrow b{min-width:0}.jointopts{display:grid;grid-template-columns:1fr 1fr}.jointopts button{padding:5px 3px}.row .minor{padding:4px 5px;font-size:11px}}
+@media(max-width:480px){nav button{font-size:13px}nav button span{display:none}#pivotCard svg{min-height:180px}}@media(max-width:355px){.jrow{grid-template-columns:1fr auto}.jrow .mono{grid-row:2;grid-column:1/-1}}
+</style></head>
+<body><main>
+<header><div class="brand"><i></i>AssetFix <span class="mark">/ 02</span></div><span class="status">共创草案　·　实物测试 0 件</span></header>
+<h1>AI 画的转轴，螺钉拧紧后还能转吗？</h1>
+<div class="headline">桌面动态雕塑　/　从装配细节到独立复现。先改一处，再检查它是否解决了实际问题。</div>
+<nav aria-label="实验步骤"><button data-tab="3" class="on" aria-pressed="true"><span>01　</span>转轴装配</button><button data-tab="0"><span>02　</span>滑块运动</button><button data-tab="1"><span>03　</span>实物盲测</button><button data-tab="2"><span>04　</span>子网机制</button></nav>
+<section id="p3">
+<div class="grid">
+<div class="card stage" id="pivotCard">
+<div class="row"><span class="mark">01　/　转轴剖面</span><small>局部间隙放大示意</small></div>
+<svg viewBox="0 0 560 360" role="img" aria-label="带肩螺钉穿过青色转片，轴肩抵住灰色底座，底部螺纹与六角螺母配合。橙色框表示有装配风险的位置。">
+<defs>
+<linearGradient id="steel"><stop stop-color="#849eac"/><stop offset=".34" stop-color="#edf4f7"/><stop offset=".64" stop-color="#bdcfd8"/><stop offset="1" stop-color="#6d889a"/></linearGradient>
+<linearGradient id="pivotMint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b4f2d5"/><stop offset="1" stop-color="#60bea9"/></linearGradient>
+<pattern id="hash" patternUnits="userSpaceOnUse" width="9" height="9"><path d="M0 9L9 0" stroke="#7891a3" stroke-width="1.3"/></pattern>
+<pattern id="thread" patternUnits="userSpaceOnUse" width="64" height="8"><rect width="64" height="8" fill="#a3b9c6"/><path d="M0 8L64 0" stroke="#3c5769" stroke-width="3"/></pattern>
+</defs>
+<path d="M280 5V339" stroke="#6e8899" stroke-dasharray="4 5"/>
+<g id="toolCap"><rect x="204" y="20" width="152" height="12" fill="#ff8663" rx="3"/><text x="368" y="30" fill="#ffad93" font-size="14">盖板挡住工具</text></g>
+<path d="M267 4V44H293V4" fill="#496677" stroke="#91aab8" stroke-dasharray="3 4"/>
+<path d="M218 43H264V60H296V43H342L349 50V92H211V50Z" fill="url(#steel)" stroke="#e0ecf2"/>
+<rect x="240" y="92" width="80" height="106" fill="url(#steel)"/>
+<rect x="254" y="198" width="52" height="132" fill="url(#thread)" stroke="#cfdae3"/>
+<g fill="#456379" stroke="#abc0d2"><path id="socketL"/><path id="socketR"/></g>
+<g fill="url(#hash)"><path id="hatchL"/><path id="hatchR"/></g>
+<path d="M225 251L233 245H254V308H233L225 301Z M335 251L327 245H306V308H327L335 301Z" fill="#f4be65" stroke="#ffdfa3"/>
+<g fill="url(#pivotMint)" stroke="#c6f6e1"><path id="leafL"/><path id="leafR"/></g>
+<g fill="none" stroke="#9bb2c3" stroke-width="1.4"><path d="M103 60H180L211 69"/><path d="M320 135L397 87H475"/><path d="M77 149H130"/><path d="M59 224H120"/><path d="M335 280H444"/><path d="M240 195L180 267H104"/></g>
+<g fill="#d9e8f1" font-size="16"><text x="22" y="65">螺钉头</text><text x="398" y="76">光滑轴肩</text><text x="22" y="141" fill="#a3efd6">转片</text><text x="22" y="214">底座</text><text x="451" y="285" fill="#ffd58d">螺母</text><text x="22" y="274">轴肩落座</text></g>
+<g fill="none" stroke-width="3" stroke-dasharray="6 4"><rect id="riskN" x="210" y="238" width="140" height="76" rx="6"/><rect id="riskA" x="183" y="84" width="52" height="30" rx="5"/><rect id="riskH" x="311" y="125" width="34" height="53" rx="5"/></g>
+<text x="280" y="354" fill="#acc6d4" text-anchor="middle" font-size="14">金属螺纹负责紧固　·　转片绕光轴转动</text>
+</svg>
+<div class="row"><label><input type="checkbox" id="cover"> 先封上装饰盖</label><small id="rigidMsg">工具可从上方接近</small></div>
+</div>
+<div class="card">
+<div class="row"><h2>能装上，也要能转</h2><span class="mark">合成案例</span></div>
+<div class="opts jointopts"><button data-fix="0">原图</button><button data-fix="1">只改螺母槽</button><button data-fix="2">再改轮毂</button><button data-fix="3">全部放宽</button></div>
+<div class="control"><label for="err">假设每个打印尺寸的偏差上限</label><output id="errText"></output></div>
+<input id="err" type="range" min="0" max="0.32" step="0.01" value="0.14">
+<div class="row"><button class="minor" id="nominal">只看标称尺寸</button><button class="minor" id="stress">带入 ±0.14 mm</button><label class="muted"><input type="checkbox" id="unknown"> 未测量</label></div>
+<div id="jointRows"></div>
+<div id="jointDecision" class="note" aria-live="polite"></div>
+</div></div>
+<div class="card"><div class="row"><h2>创作者收到什么？</h2><span class="status">演示方案　·　待打样</span></div>
+<div class="flow"><div><span class="badge">01　定位</span><b>标出具体失效位置</b>螺母可能放不进。即使装得进，螺钉拧到位后也可能夹住转片。</div><i>→</i><div><span class="badge">02　修订</span><b>保留外形和轴心</b>只改底座的螺母槽和转片中心厚度。金属螺纹规格保持匹配。装饰盖最后装。</div><i>→</i><div class="focus"><span class="badge">03　复现</span><b>分别换机器、换人试</b>先比较设备上的首制结果，再让没看过设计的新手只按图解组装。记录求助、打磨和返工。</div></div>
+<details><summary>查看几何假设、尺寸变化与未验证项</summary>
+<p>预设肩螺钉下方的光轴直径 8 mm、肩长 6 mm，六角螺母对边 10 mm。假设轴肩与底座能可靠接触，金属件按名义尺寸计算并已匹配。采用底面向上嵌入螺母的简化结构。剖面只展示配合关系，未按比例绘制，不可用于制作。</p>
+<p id="selectedDims"></p>
+<p>每个差值的上下界按名义差值 ± 假设打印误差计算。演示接受区间为 0.03–0.45 mm，三项共用一段区间仅为方便看懂原理，不能当作推荐公差。螺母对边差不等于实际防转能力，直径差也不同于单侧径向间隙。盖板开关仅模拟工具直线路径被占。</p>
+<p>未验证螺纹啮合、螺母保持力、压紧变形、整圈碰撞、起转阻力、松动或耐久。标称值通过也需要按实物核验。此页没有读取任何真实 CAD，下一页的滑块是另一个独立案例。</p></details>
+<div class="row hint"><small>比较「只改螺母槽」和「再改轮毂」，再勾选装饰盖。</small><button class="solid" data-go="1">看独立实测如何计分 →</button></div>
+</div></section>
+<section id="p0" hidden>
+<h2>转盘转一圈，滑块能按要求完成往返吗？</h2><p class="muted">第二个案例独立测试手摇滑块。间隙太小会卡住，太大则会损失行程。</p>
+<div class="grid"><div class="card stage">
+<div class="row"><span class="mark">FRONT VIEW　/　正视图</span><small>二维运动学示意</small></div>
+<svg viewBox="-43 0 646 360" role="img" aria-label="偏心圆盘的金色销钉在竖槽内转动，推动青色滑块沿导轨左右移动">
+<defs>
+<pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#94b8ca" opacity=".21"/></pattern>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#35566e"/><stop offset="1" stop-color="#1c3b52"/></linearGradient>
+<linearGradient id="mint"><stop stop-color="#6bceb4"/><stop offset=".5" stop-color="#b5f5de"/><stop offset="1" stop-color="#69d4b8"/></linearGradient>
+<radialGradient id="gold" cx="33%" cy="20%" r="82%"><stop stop-color="#fff0ba"/><stop offset=".6" stop-color="#ffc151"/><stop offset="1" stop-color="#e99428"/></radialGradient>
+</defs>
+<rect x="-43" width="646" height="360" fill="url(#dots)"/>
+<g transform="translate(280 179)">
+<path d="M-263 0H263 M0 -160V160" stroke="#57788b" stroke-dasharray="5 6"/>
+<circle r="118" fill="url(#plate)" stroke="#7893a2" stroke-width="2"/>
+<circle r="83" fill="none" stroke="#a5bfcb" stroke-dasharray="5 5"/>
+<g id="rotor"><path d="M0 0H83" stroke="#7590a1" stroke-width="19" stroke-linecap="round"/><path d="M0 0H83" stroke="#c7d6db" stroke-width="1"/><circle cx="-87" r="12" fill="#162f43" stroke="#5c8198"/></g>
+<circle r="17" fill="#1b3041" stroke="#c0d2dc" stroke-width="2"/><circle r="6" fill="#91acbd"/>
+<g id="slide">
+<path d="M-237 -10H-33V10H-237 Z M33 -10H237V10H33Z" fill="#8dd5c5" stroke="#defaf0"/>
+<path id="slot" fill="url(#mint)" fill-rule="evenodd" stroke="#beffe7" stroke-width="1.4"/>
+</g>
+<g fill="#335064" stroke="#98b1be" stroke-width="1.4">
+<rect x="-182" y="-24" width="46" height="48" rx="7"/><rect x="136" y="-24" width="46" height="48" rx="7"/></g>
+<g fill="#142c3b" stroke="#7391a6"><circle cx="-159" cy="-13" r="3"/><circle cx="-159" cy="13" r="3"/><circle cx="159" cy="-13" r="3"/><circle cx="159" cy="13" r="3"/></g>
+<g id="pin"><circle r="16.6" fill="url(#gold)" stroke="#ffda84" stroke-width="2"/><circle r="7" stroke="#ba762d" fill="none"/><circle id="alert" r="22" stroke="#ff784d" stroke-width="4" fill="none"/></g>
+<path d="M-83 140V158 M83 140V158 M-83 149H83" stroke="#a2bac9"/><path d="M-76 145L-83 149L-76 153M76 145L83 149L76 153" fill="none" stroke="#a2bac9"/>
+<text y="142" text-anchor="middle" font-size="14" fill="#d2e4ed">标称行程 20 mm</text>
+</g>
+<g font-size="15" fill="#c3dce6"><circle cx="17" cy="23" r="5" fill="#ffbf55"/><text x="30" y="28">偏心销钉</text><rect x="12" y="44" width="10" height="10" rx="2" fill="#8de1c8"/><text x="30" y="55">槽形滑块</text></g>
+<text id="angleTxt" x="546" y="29" fill="#c3dce6" text-anchor="end" font-size="20" font-family="monospace"></text>
+</svg>
+<div class="row"><button id="play">转一圈</button><input type="range" id="angle" min="0" max="360" value="32" aria-label="输入转角"><small id="motion">—</small></div>
+</div>
+<div class="card">
+<div class="row"><h2>改动销槽配合</h2><span class="mark">mm</span></div>
+<div id="presets" class="opts"><button data-set="0">原始尺寸</button><button data-set="1">放大槽口</button><button data-set="2">缩短竖槽</button><button data-set="3">折中方案</button></div>
+<div id="sliders"></div>
+<div class="metrics"><div class="metric"><span>横向总间隙</span><strong id="gap"></strong></div><div class="metric"><span>端部总余量</span><strong id="end"></strong></div><div class="metric"><span>估算行程</span><strong id="travel"></strong></div></div>
+<div id="verdict" class="note" aria-live="polite"></div>
+</div></div>
+<div class="card"><div class="row"><h2>换一组尺寸偏差</h2><span id="counter" class="status"></span></div><p class="muted">点击任一工况，检查同一版设计。六组偏差为人为设定的压力测试，不能推算实物成功率。</p>
+<div id="cells"></div><div class="row hint"><span class="muted">先点 +0.22，再换「放大槽口」和「折中方案」。</span><button data-go="1" class="solid">看实物怎么计分 →</button></div>
+<details><summary>展开计算方法与限制</summary>
+<p>销钉直径 4 mm，偏心距 10 mm。假设内槽长、宽同时减少 δ，正值表示槽口缩小。横向总间隙 c = 槽宽 − δ − 4，端部总余量 e = 槽长 − δ − 4 − 20。槽为直边矩形，销钉轨迹为半径 10 mm 的圆。两值均非负时，采用换向消除间隙后才推动滑块的理想准静态模型，行程为 20 − c。导轨用示意比例绘制。</p>
+<p>本题设定 c 为 0.10 至 0.50 mm、e 至少 0.10 mm，行程至少 19.50 mm。数值只服务于演示。若发生干涉，红圈标记销钉，图中只允许观察理论位置与首次干涉角。未计算摩擦、打印变形、实际间隙分布、扭矩、刚度、强度或寿命。没有实物打印，也没有测得任何机器的精度。</p></details></div></section>
+<section id="p1" hidden>
+<div class="grid"><div class="card">
+<div class="row"><h2>同一台机器，盲测两个版本</h2><span class="mark">配对示例</span></div>
+<p class="muted">这里的 A 是专业人员校准过的对照，B 是矿工修订版。下方可加载虚构记录，独立于前面两个案例的参数。每个格子都能切换测试结果。</p>
+<div class="opts"><button id="seed" class="solid">载入虚构记录</button><button id="flip">模拟一次退步</button><button id="reset">全部清空</button></div>
+<div class="pair"><small>设备</small><b>A　对照</b><b>B　修订</b></div><div id="rows"></div>
+<small>同机、同材料批次、同切片约束，随机先后。每台每版限一次，失败不得挑掉。重印、打磨或临时改件均计首制失败。</small>
+</div><div class="card stack">
+<div class="row"><h2>新增了几件能用的机构？</h2><span class="mark" id="simFlag"></span></div>
+<div class="metrics"><div class="metric"><span>对照通过</span><strong id="ba"></strong></div><div class="metric"><span>修订通过</span><strong id="bb"></strong></div><div class="metric"><span>有效配对</span><strong id="bn"></strong></div></div>
+<div class="note" id="reward" aria-live="polite"></div>
+<p id="calc"></p><div class="bar"></div><h3>每台机器要交什么证据？</h3>
+<ol><li>文件版本、任务随机码、同批校准件及源打印记录。</li><li>一次成形，按说明装配，记录是否有未允许的修整。</li><li>在约定驱动和负载下连续转 20 圈，按案例测逐圈行程或起转阻力，检查卡停、脱落及换向空程。保存完整视频和原始测量。</li></ol>
+<small>同一件转 20 圈只算一次试验。此处不采集真实数据。缺失证据先冻结整批，不能把缺失改成成功。</small>
+</div></div>
+<div class="card" style="margin-bottom:14px"><h3>还要分开测新手能否独立装好</h3><p>上面的设备配对实验固定装配流程。另取同批合格零件，随机让不同新手各看一版说明，首次独立完成装配和动作才计成功。记录耗时、求助与返工。不要让同一个人先学会 A 再试 B。</p><small>两项指标分别报告。当前新手试验人数为 0。</small></div><div class="row card"><span>为什么要开放竞争？先看谁出题、谁打印、谁来判分。</span><button data-go="2" class="solid">看分工和淘汰线 →</button></div>
+</section>
+<section id="p2" hidden>
+<div class="card">
+<div class="row"><h2>一份机械图纸，三方分开判断</h2><span class="mark">拟议机制　/　未接入链上</span></div>
+<div class="flow"><div><span class="badge">01　客户与出题者</span><b>锁定验收条件</b>授权 CAD、不可改部位、材料与动作要求。预先锁定对照、成本与随机抽样规则。</div><i>→</i><div><span class="badge">02　Miner</span><b>提交修订版</b>定位失效，调整结构与配合，交设计差异和装配说明。先提交摘要，后揭示方案。</div><i>→</i><div><span class="badge">03　Validator</span><b>自动筛选</b>重建几何，检查装配路径、整圈干涉、虚位与误差扰动。只让少量候选进入实测。</div></div>
+<div class="flow"><div class="focus"><span class="badge">04　独立打印点</span><b>随机盲测</b>同机配对，对照与修订版随机编码。按有效证据付费，通过与失败同价。</div><i>→</i><div class="focus"><span class="badge">05　独立验证者</span><b>复核与计分</b>抽查日志、量测轨迹、异地复测。证据不全暂缓。按跨机净增的合格件形成后续权重。</div><i>→</i><div><span class="badge">06　买方与网络</span><b>购买验证过的版本</b>付费获得修订文件、适用范围和失败清单。验证者另向链上提交权重，Yuma 汇总。</div></div>
+</div>
+<div class="grid two"><div class="card"><h2>有机会胜出的理由</h2><p>一家工作室难以覆盖买方实际使用的多种机器与维护状态。开放加入能否用更低成本覆盖这些组合，并发现新的修复方法，需要与成熟打印农场分开比较。</p><small>商用假设　/　面向批量发行可打印机械模型的创作者、模型平台或设计工具团队。试验费覆盖复测，交付增益另收费。</small></div><div class="card"><h2>出现这些结果就淘汰</h2><p>校准试片加参数模板已经追平，开放矿工没有新增价值，或集中式多机农场以更低成本获得同样复现结果。无法独立核验证据时也不进入正式计分。</p><small>当前结论　/　可做机制提案。尚无真实复现样本、付费验证或子网优势证据。</small></div></div>
+<div class="row"><button data-go="3">← 返回转轴装配</button><span class="muted">所有操作只在当前页面生效。</span></div>
+</section><footer><span>AssetFix　·　Proof of Intelligence　/　Track 01</span><span>合成样例　·　无外部请求　·　非工程认证</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+let run=0,chosen=0;
+function stop(){cancelAnimationFrame(run);run=0;$('play').textContent=$('play').disabled?'无法装配':'转一圈'}
+function tab(n){stop();all('section').forEach(el=>el.hidden=el.id!=='p'+n);all('[data-tab]').forEach(el=>{const active=Number(el.dataset.tab)===n;el.classList.toggle('on',active);el.setAttribute('aria-pressed',String(active))});window.scrollTo(0,0)}
+all('[data-go],[data-tab]').forEach(el=>el.onclick=()=>tab(Number(el.dataset.go??el.dataset.tab)));
+const presets=[[4.12,24.16],[4.90,25.10],[4.42,23.86],[4.42,24.65]],errors=[-.08,0,.08,.17,.22,.32],specs=[['width','设计槽宽',4,5,4.12],['length','设计槽长',23.5,25.5,24.16],['delta','假设槽口缩小量 δ',-.15,.45,0]];
+for(let [id,name,min,max,v] of specs){
+$('sliders').insertAdjacentHTML('beforeend','<label class="control" for="'+id+'">'+name+'<output id="'+id+'O"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="0.01" value="'+v+'">');$(id).oninput=()=>{stop();if(id!=='delta')chosen=-1;update()}}
+all('[data-set]').forEach((b,i)=>b.onclick=()=>{stop();chosen=i;$('width').value=presets[i][0];$('length').value=presets[i][1];$('angle').value=0;update()});
+const num=id=>Number($(id).value),round=v=>Math.round(v*100)/100,fmt=v=>v.toFixed(2);
+function geom(d=num('delta')){
+const c=round(num('width')-d-4),e=round(num('length')-d-24),s=round(20-c);
+let label='预检通过',why='还要用真实打印件验证摩擦、驱动力和装配误差。',ok=true;
+if(c<0){label='装不进';why='槽比销钉窄，起始位置已经干涉。切换到「折中方案」再转一圈。';ok=false}
+else if(e<0){label='中途干涉';why='转到槽端前，销钉就会碰到端壁。';ok=false}
+else if(c<.10||e<.10){label='余量不足';why='名义上能运动，本题预留的尺寸余量不足。';ok=false}
+else if(c>.50){label='换向空程过大';why='虽然能转，销钉换边时滑块会暂时停住，行程不足 19.50 mm。';ok=false}
+return {c,e,s,label,why,ok,limit:c<0?0:e<0?Math.asin((10+e/2)/10)*180/Math.PI:360}}
+function draw(){
+const g=geom(),theta=Math.min(num('angle'),g.limit),t=theta*Math.PI/180,x=Math.cos(t)*10,y=Math.sin(t)*10,c=Math.max(0,g.c),f=theta<=180?Math.min(10-c/2,x+c/2):Math.max(-10+c/2,x-c/2);
+$('angleTxt').textContent=theta.toFixed(1)+'°';
+$('slide').setAttribute('transform','translate('+f*8.3+' 0)');
+$('rotor').setAttribute('transform','rotate('+(-theta)+')');
+const w=(4+g.c)*4.15,h=(24+g.e)*4.15;
+$('slot').setAttribute('d','M-35 -122H35V122H-35Z M'+(-w)+' '+(-h)+'H'+w+'V'+h+'H'+(-w)+'Z');
+$('pin').setAttribute('transform','translate('+x*8.3+' '+(-y*8.3)+')');
+const blocked=g.limit<360&&theta>=g.limit-.001;$('play').disabled=g.limit===0;if(!run)$('play').textContent=g.limit===0?'无法装配':'转一圈';
+$('alert').style.display=blocked?'':'none';
+$('motion').textContent=blocked?'发生干涉':(g.limit<360?'转至干涉处':'位置 '+f.toFixed(1)+' mm');
+}
+function update(){
+const g=geom();for(const [id] of specs)$(id+'O').textContent=fmt(num(id));
+$('gap').textContent=fmt(g.c);$('end').textContent=fmt(g.e);$('travel').textContent=g.limit<360?'—':fmt(g.s);
+$('verdict').className='note'+(g.ok?'':' bad');$('verdict').innerHTML='<b>'+g.label+'</b>'+g.why;
+all('[data-set]').forEach((b,i)=>b.classList.toggle('on',i===chosen));
+let count=0;$('cells').innerHTML='';
+errors.forEach(d=>{const s=geom(d);count+=Number(s.ok);const b=document.createElement('button');b.className=(s.ok?'':'fail')+(d===num('delta')?' current':'');b.innerHTML='<b>δ '+(d>0?'+':'')+fmt(d)+'</b>'+s.label;b.onclick=()=>{stop();$('delta').value=d;$('angle').value=0;update()};$('cells').appendChild(b)});
+$('counter').textContent=count+' / 6 组合通过预检';draw();
+}
+$('angle').oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(run){stop();$('play').textContent='继续';return}const t0=performance.now(),initial=($('play').textContent==='继续'?num('angle'):0);function tick(t){const a=Math.min(360,initial+(t-t0)*.10);$('angle').value=Math.ceil(a);draw();if(a>=geom().limit)stop();else run=requestAnimationFrame(tick)}$('play').textContent='暂停';run=requestAnimationFrame(tick)};
+let pairs=Array.from({length:6},()=>[-1,-1]);
+function sample(){pairs=[[0,1],[0,1],[1,1],[1,1],[0,0],[1,1]]}
+$('seed').onclick=()=>{sample();score()};$('flip').onclick=()=>{sample();pairs[5]=[1,0];score()};$('reset').onclick=()=>{pairs=Array.from({length:6},()=>[-1,-1]);score()};
+function score(){
+let n=0,a=0,b=0,win=0,lose=0;$('rows').innerHTML='';
+pairs.forEach((p,j)=>{const el=document.createElement('div');el.className='pair';el.innerHTML='<span class="mono">M0'+(j+1)+'</span>';p.forEach((v,k)=>{const btn=document.createElement('button');btn.className=['miss','no','ok'][v+1];btn.textContent=['待测','失败','通过'][v+1];btn.setAttribute('aria-label','模拟机器 '+(j+1)+'，版本 '+(k?'B':'A')+'，'+btn.textContent);btn.onclick=()=>{pairs[j][k]=v===-1?1:v===1?0:-1;score()};el.appendChild(btn)});$('rows').appendChild(el);if(p[0]>=0&&p[1]>=0){n++;a+=p[0];b+=p[1];win+=Number(p[1]>p[0]);lose+=Number(p[1]<p[0])}});
+$('simFlag').textContent=pairs.flat().some(v=>v>=0)?'虚构记录':'尚无记录';$('ba').textContent=n?a+' / '+n:'—';$('bb').textContent=n?b+' / '+n:'—';$('bn').textContent=n+' / 6';
+$('reward').className='note'+(n===6&&win<=lose?' bad':'');
+$('reward').innerHTML=n===6?'<b>模拟净增 '+(b>a?'+':'')+(b-a)+' 件　·　'+(100*(b-a)/6).toFixed(1)+' 个百分点</b>本批模拟新增分 '+Math.max(0,(b-a)/6).toFixed(3)+'。小样只演示算法，不触发正式奖励。':'<b>暂不计分</b>还缺 '+(6-n)+' 对结果。只统计完整配对，缺项不能让矿工提前获奖。';
+$('calc').textContent='修复成功 '+win+' 件，新增失败 '+lose+' 件。每一对由失败变通过记 +1，反向记 −1，结果相同记 0。六对收齐后，净增件数除以 6，负分按 0 计。';
+}
+const revisions=[[10.04,8.27,5.94],[10.28,8.27,5.94],[10.28,8.27,5.73],[10.65,8.70,5.39]];
+let rev=0;
+function inspectPivot(){
+ const [n,h,t]=revisions[rev],e=num('err'),unknown=$('unknown').checked,cover=$('cover').checked;
+ const nom=[round(n-10),round(h-8),round(6-t)],lo=nom.map(v=>round(v-e)),hi=nom.map(v=>round(v+e));
+ const good=lo.map((v,i)=>v>=.03&&hi[i]<=.45);
+ $('err').disabled=unknown;$('errText').textContent=unknown?'待测':'±'+fmt(e)+' mm';
+ $('toolCap').setAttribute('visibility',cover?'visible':'hidden');$('rigidMsg').textContent=cover?'工具直线路径被挡住':'工具可从上方接近';
+ all('[data-fix]').forEach((b,i)=>{b.classList.toggle('on',i===rev);b.setAttribute('aria-pressed',String(i===rev))});
+ const a=92+nom[2]*43,d=nom[1]*21,b=nom[0]*20;
+ $('leafL').setAttribute('d','M102 145H177V'+a+'H'+(240-d)+'V198H177V163H102Z');
+ $('leafR').setAttribute('d','M458 145H383V'+a+'H'+(320+d)+'V198H383V163H458Z');
+ const left='M101 198H251V245H'+(225-b)+'V305H101Z',right='M459 198H309V245H'+(335+b)+'V305H459Z';
+ for(let id of ['socket','hatch']){$(id+'L').setAttribute('d',left);$(id+'R').setAttribute('d',right)}
+ const names=['螺母槽对边差','转孔与光轴直径差','拧紧后的轴向余量'],labels=['riskN','riskH','riskA'];
+ $('jointRows').innerHTML=names.map((name,i)=>{
+ let state=unknown?'待测':good[i]?'符合':lo[i]<.03?['嵌入风险','干涉风险','夹紧风险'][i]:'过松风险';
+ $(labels[i]).setAttribute('stroke',unknown?'#91aab8':good[i]?'none':'#ff7747');
+ return '<div class="jrow"><span>'+name+'</span><span class="mono">'+(unknown?'—':fmt(lo[i])+' ~ '+fmt(hi[i]))+'</span><b class="'+(unknown?'muted':good[i]?'green':'warn')+'">'+state+'</b></div>'
+ }).join('');
+ const verdict=cover?['盖板挡住了工具','调整装配顺序，先完成紧固，再安装装饰盖。']:unknown?['还不确定','先测同材料、同工艺试片和实际配件。缺少偏差范围时不能判断。']:!good[0]&&lo[0]<.03?['螺母可能放不进','先试「只改螺母槽」。再看螺钉拧到位后，转片是否还留有活动空间。']:!good[1]&&lo[1]<.03?['孔轴之间的余量不足','检查成品孔径与轴肩外径。当前假设偏差太大，不能仅靠名义尺寸判断。']:!good[2]&&lo[2]<.03?['能放进螺母，转片仍可能被夹住','只调整轮毂局部厚度，给转片留出轴向空间。请试「再改轮毂」。']:!good.every(Boolean)?['余量可能过大','本例上限被突破。间隙过大可能产生晃动，仍需实测定位与阻力。']:e===0?['标称尺寸符合','只看理想图纸。带入打印偏差后，检查最不利情况。']:['三项尺寸满足假设范围','尚未证明转得顺。下一步实测起转阻力、松旷及连续转动。'];
+ $('jointDecision').className='note'+(cover||!unknown&&!good.every(Boolean)?' bad':'');
+ $('jointDecision').innerHTML='<b>'+verdict[0]+'</b>'+verdict[1];
+ $('selectedDims').textContent='选中方案（mm）　螺母槽对边 '+fmt(n)+'，转孔直径 '+fmt(h)+'，轮毂厚度 '+fmt(t)+'。对应名义差值为 '+nom.map(fmt).join('、')+'。';
+}
+all('[data-fix]').forEach((b,i)=>b.onclick=()=>{rev=i;inspectPivot()});
+for(const id of ['err','cover','unknown'])$(id).oninput=inspectPivot;
+for(const [id,e] of [['nominal',0],['stress',.14]])$(id).onclick=()=>{$('unknown').checked=false;$('err').value=e;inspectPivot()};
+inspectPivot();
+score();update();
+</script></body></html>

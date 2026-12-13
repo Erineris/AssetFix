@@ -6,6 +6,10 @@ Proof of Intelligence AI Ideathon · Track 1 / Build a Subnet · V0.4 · **CONDI
 
 > **证据边界**　实物测试 0 件，未部署主网。已运行合成几何检查和虚构配对计分。AI 自主优化、真实制造改善、商业可行性及开放竞争优势均未验证。
 
+[六页路演 Deck](AssetFix-V0.4-Deck.pdf) · [正式提案 PDF](AssetFix-V0.4-Proposal.pdf) · [下载交互 Demo](https://github.com/Erineris/AssetFix/raw/refs/heads/main/AssetFix-Lab.html)
+
+演示文件下载后用浏览器打开。先看「01 转轴装配」，再到「03 实物盲测」载入虚构记录并模拟一次退步。页面沿用 V0.3 案例，正式策略评测与激励规则见下文。
+
 ## 1. 引言
 
 **螺钉拧紧后，AI 设计的转片还能转吗？** 创作者知道动态雕塑应该怎样动，却难以判断打印误差会不会让轴肩夹住转片。模型一旦批量分发，同一处设计问题可能让很多人重复返工。
