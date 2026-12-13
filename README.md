@@ -1,14 +1,25 @@
 # AssetFix — Intelligence Meets Physics
 
-**让 AI 的机械设计能力接受真实物理世界的检验。**
+**螺钉拧紧，AI 设计的转片还能转吗？**  
+AssetFix 提议用独立制造反馈检验可复用的机械设计策略。用同样的要求、同样的预算，比较谁能让更多首件装得上、动得起来。
 
-Proof of Intelligence AI Ideathon · Track 1 / Build a Subnet · V0.4 · **CONDITIONAL PASS（有条件通过）**
+**[▶ 观看 72 秒视频 · Watch](https://erineris.github.io/AssetFix/watch.html)　｜　[在线交互 · Try demo](https://erineris.github.io/AssetFix/)　｜　[正式提案 · PDF](AssetFix-V0.4-Proposal.pdf)**
+
+[![点击观看 72 秒中英字幕视频。示意转轴在相同制造偏差下的装配风险与候选设计。](assets/preview.gif)](https://erineris.github.io/AssetFix/watch.html)
+
+**Proof of Intelligence AI Ideathon · Track 1 / Build a Subnet · V0.4 · CONDITIONAL PASS（有条件通过）**
 
 > **证据边界**　实物测试 0 件，未部署主网。已运行合成几何检查和虚构配对计分。AI 自主优化、真实制造改善、商业可行性及开放竞争优势均未验证。
 
-[六页路演 Deck](AssetFix-V0.4-Deck.pdf) · [正式提案 PDF](AssetFix-V0.4-Proposal.pdf) · [下载交互 Demo](https://github.com/Erineris/AssetFix/raw/refs/heads/main/AssetFix-Lab.html)
+**试一试**　在「03 3D 对比」把制造偏差调到 ±0.29 mm，观察通过预检的 M02 何时越界。进入「04 独立验证」后恢复标准工况，载入六对虚构记录。在「05 计分迭代」增加一次退步，再尝试隐瞒失败。
 
-演示文件下载后用浏览器打开。先看「01 转轴装配」，再到「03 实物盲测」载入虚构记录并模拟一次退步。页面沿用 V0.3 案例，正式策略评测与激励规则见下文。
+[核对数据与验证计划](evidence/validation.md) · [下载离线 Demo](https://github.com/Erineris/AssetFix/raw/refs/heads/main/docs/index.html) · [视频文件](docs/assets/AssetFix-Demo.mp4) · [六页 Deck](AssetFix-V0.4-Deck.pdf)
+
+<details><summary>版本记录 · Submission history</summary>
+
+[原始提交版本](https://github.com/Erineris/AssetFix/tree/b9dd4df2b7f29ab6ed53bd878798cccd0324ba58) 包含六模块提案、PDF、Deck 和 [V0.3 转轴实验室](https://github.com/Erineris/AssetFix/raw/refs/heads/main/AssetFix-Lab.html)。提交后补充了本页导览、交互演示、视频与验证说明。以下六模块正文保持原样。
+
+</details>
 
 ## 1. 引言
 
